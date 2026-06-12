@@ -1,11 +1,11 @@
 [gd_scene format=3 uid="uid://cvhh1pyphmxxc"]
 
-[ext_resource type="Script" uid="uid://5h1stlcr01d4" path="res://Script/player.gd" id="1_4ntmi"]
+[ext_resource type="Script" uid="uid://5h1stlcr01d4" path="res://Player/player.gd" id="1_4ntmi"]
 [ext_resource type="Texture2D" uid="uid://c4kr6tr5tcev3" path="res://Player/Player.png" id="2_btcbx"]
 
 [sub_resource type="CapsuleShape2D" id="CapsuleShape2D_otv2m"]
-radius = 18.0
-height = 36.0
+radius = 12.0
+height = 24.0
 
 [sub_resource type="Animation" id="Animation_00tjw"]
 resource_name = "IdleDown"
@@ -254,7 +254,7 @@ hframes = 60
 frame = 1
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1414248431]
-position = Vector2(0, 34)
+position = Vector2(0, 11)
 rotation = -1.5707964
 shape = SubResource("CapsuleShape2D_otv2m")
 

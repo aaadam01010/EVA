@@ -1,7 +1,27 @@
 [gd_scene format=3 uid="uid://cfwxghnkme8us"]
 
 [ext_resource type="PackedScene" uid="uid://cvhh1pyphmxxc" path="res://Player/player.tscn" id="1_eltbi"]
+[ext_resource type="Script" uid="uid://vg0uaplx5ftt" path="res://Scenes/Combat/combatdetected.gd" id="2_v24y6"]
+[ext_resource type="Texture2D" uid="uid://cjurqaxc2kd2a" path="res://Captura de pantalla 2026-06-07 192833.png" id="2_wqvvb"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_h64my"]
+radius = 63.788715
 
 [node name="Node2D" type="Node2D" unique_id=1489001250]
 
 [node name="Player" parent="." unique_id=793360948 instance=ExtResource("1_eltbi")]
+position = Vector2(-1, -1)
+
+[node name="Area2D" type="Area2D" parent="." unique_id=863332019]
+script = ExtResource("2_v24y6")
+
+[node name="Sprite2D" type="Sprite2D" parent="Area2D" unique_id=846737004]
+position = Vector2(-228.00002, -9.999996)
+scale = Vector2(0.16039424, 0.19852939)
+texture = ExtResource("2_wqvvb")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D" unique_id=1231655630]
+position = Vector2(-226, -5)
+shape = SubResource("CircleShape2D_h64my")
+
+[connection signal="body_entered" from="Area2D" to="Area2D" method="_on_body_entered"]
