@@ -22,12 +22,16 @@ Dialogic="*uid://ds2q0uclmolvu"
 [dialogic]
 
 directories/dch_directory={
+"BattleTest/character": "res://BattleTest/character.dch",
 "TrueCharacter": "res://Dialogues/TrueCharacter.dch",
 "character": "res://Dialogues/character.dch"
 }
 directories/dtl_directory={
+"BattleTest/timeline": "res://BattleTest/timeline.dtl",
+"Dialogues/timeline": "res://Dialogues/timeline.dtl",
+"Presentacion": "res://Presentacion.dtl",
 "TrueTimeline": "res://Dialogues/TrueTimeline.dtl",
-"timeline": "res://Dialogues/timeline.dtl"
+"timeline": "res://timeline.dtl"
 }
 layout/style_directory={
 "": "res://Dialogues/New_File.tres",

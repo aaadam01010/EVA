@@ -1,0 +1,18 @@
+[gd_scene format=3 uid="uid://c3gpgusl17ilc"]
+
+[ext_resource type="Script" uid="uid://4nd1udr4jbmi" path="res://interactivo.gd" id="1_2el4w"]
+[ext_resource type="Texture2D" uid="uid://cjurqaxc2kd2a" path="res://Captura de pantalla 2026-06-07 192833.png" id="2_v8c2e"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_m1qst"]
+radius = 70.93659
+
+[node name="CartelInformativo" type="Area2D" unique_id=1997960353]
+script = ExtResource("1_2el4w")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1779683956]
+position = Vector2(1, -2)
+scale = Vector2(0.14247315, 0.27696082)
+texture = ExtResource("2_v8c2e")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=234285953]
+shape = SubResource("CircleShape2D_m1qst")

@@ -3,6 +3,7 @@
 [ext_resource type="PackedScene" uid="uid://cvhh1pyphmxxc" path="res://Player/player.tscn" id="1_eltbi"]
 [ext_resource type="Script" uid="uid://vg0uaplx5ftt" path="res://Scenes/Combat/combatdetected.gd" id="2_v24y6"]
 [ext_resource type="Texture2D" uid="uid://cjurqaxc2kd2a" path="res://Captura de pantalla 2026-06-07 192833.png" id="2_wqvvb"]
+[ext_resource type="PackedScene" uid="uid://c3gpgusl17ilc" path="res://cartel_informativo.tscn" id="4_h64my"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_h64my"]
 radius = 63.788715
@@ -21,7 +22,10 @@ scale = Vector2(0.16039424, 0.19852939)
 texture = ExtResource("2_wqvvb")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D" unique_id=1231655630]
-position = Vector2(-226, -5)
+position = Vector2(-229, -1)
 shape = SubResource("CircleShape2D_h64my")
+
+[node name="CartelInformativo" parent="." unique_id=1997960353 instance=ExtResource("4_h64my")]
+position = Vector2(190, -7)
 
 [connection signal="body_entered" from="Area2D" to="Area2D" method="_on_body_entered"]
