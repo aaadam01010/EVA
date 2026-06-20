@@ -11,11 +11,10 @@
 "suffix": ""
 },
 &"default_portrait": "",
-&"description": "Protagonist
-",
-&"display_name": "Ben",
+&"description": "",
+&"display_name": "Character",
 &"mirror": false,
-&"nicknames": ["Ben"],
+&"nicknames": [""],
 &"offset": Vector2(0, 0),
 &"portraits": {},
 &"scale": 1.0

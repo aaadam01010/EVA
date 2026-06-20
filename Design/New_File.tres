@@ -1,0 +1,78 @@
+[gd_resource type="Resource" script_class="DialogicStyle" format=3 uid="uid://bhal5ujbrj7k8"]
+
+[ext_resource type="PackedScene" uid="uid://cqpb3ie51rwl5" path="res://addons/dialogic/Modules/DefaultLayoutParts/Base_Default/default_layout_base.tscn" id="1_tikax"]
+[ext_resource type="Script" uid="uid://bwg6yncmh2cml" path="res://addons/dialogic/Resources/dialogic_style_layer.gd" id="2_jsncl"]
+[ext_resource type="PackedScene" uid="uid://c1k5m0w3r40xf" path="res://addons/dialogic/Modules/DefaultLayoutParts/Layer_FullBackground/full_background_layer.tscn" id="3_aaxr2"]
+[ext_resource type="PackedScene" uid="uid://cy1y14inwkplb" path="res://addons/dialogic/Modules/DefaultLayoutParts/Layer_VN_Portraits/vn_portrait_layer.tscn" id="4_0macs"]
+[ext_resource type="PackedScene" uid="uid://cn674foxwedqu" path="res://addons/dialogic/Modules/DefaultLayoutParts/Layer_Input/full_advance_input_layer.tscn" id="5_eeuq5"]
+[ext_resource type="PackedScene" uid="uid://bquja8jyk8kbr" path="res://addons/dialogic/Modules/DefaultLayoutParts/Layer_VN_Textbox/vn_textbox_layer.tscn" id="6_au5jw"]
+[ext_resource type="PackedScene" uid="uid://dsbwnp5hegnu3" path="res://addons/dialogic/Modules/DefaultLayoutParts/Layer_Glossary/glossary_popup_layer.tscn" id="7_88e7f"]
+[ext_resource type="PackedScene" uid="uid://dhk6j6eb6e3q" path="res://addons/dialogic/Modules/DefaultLayoutParts/Layer_VN_Choices/vn_choice_layer.tscn" id="8_eartd"]
+[ext_resource type="PackedScene" uid="uid://cvgf4c6gg0tsy" path="res://addons/dialogic/Modules/DefaultLayoutParts/Layer_TextInput/text_input_layer.tscn" id="9_wmohu"]
+[ext_resource type="PackedScene" uid="uid://lx24i8fl6uo" path="res://addons/dialogic/Modules/DefaultLayoutParts/Layer_History/history_layer.tscn" id="10_q46ty"]
+[ext_resource type="Script" uid="uid://dv08k6ljua6fm" path="res://addons/dialogic/Resources/dialogic_style.gd" id="11_uos2s"]
+
+[sub_resource type="Resource" id="Resource_yipf0"]
+script = ExtResource("2_jsncl")
+scene = ExtResource("1_tikax")
+
+[sub_resource type="Resource" id="Resource_rslek"]
+script = ExtResource("2_jsncl")
+scene = ExtResource("3_aaxr2")
+
+[sub_resource type="Resource" id="Resource_kdldc"]
+script = ExtResource("2_jsncl")
+scene = ExtResource("4_0macs")
+
+[sub_resource type="Resource" id="Resource_dvyqs"]
+script = ExtResource("2_jsncl")
+scene = ExtResource("5_eeuq5")
+
+[sub_resource type="Resource" id="Resource_cqnmh"]
+script = ExtResource("2_jsncl")
+scene = ExtResource("6_au5jw")
+overrides = {
+"text_custom_color": "Color(0.4140625, 0.11968994, 0.11968994, 1)"
+}
+
+[sub_resource type="Resource" id="Resource_enrsu"]
+script = ExtResource("2_jsncl")
+scene = ExtResource("7_88e7f")
+overrides = {
+"extra_custom_color": "Color(0.2578125, 0.033233643, 0.033233643, 1)",
+"text_color_mode": "2",
+"text_custom_color": "Color(0.3515625, 0.19363403, 0.19363403, 1)",
+"title_custom_color": "Color(0.37890625, 0.25753784, 0.25753784, 1)"
+}
+
+[sub_resource type="Resource" id="Resource_a1x27"]
+script = ExtResource("2_jsncl")
+scene = ExtResource("8_eartd")
+overrides = {
+"text_color_custom": "Color(0.2890625, 0.11856079, 0.11856079, 1)"
+}
+
+[sub_resource type="Resource" id="Resource_ygsyd"]
+script = ExtResource("2_jsncl")
+scene = ExtResource("9_wmohu")
+
+[sub_resource type="Resource" id="Resource_eryfb"]
+script = ExtResource("2_jsncl")
+scene = ExtResource("10_q46ty")
+
+[resource]
+script = ExtResource("11_uos2s")
+name = "New_File"
+layer_list = Array[String](["10", "11", "12", "13", "14", "15", "16", "17"])
+layer_info = {
+"": SubResource("Resource_yipf0"),
+"10": SubResource("Resource_rslek"),
+"11": SubResource("Resource_kdldc"),
+"12": SubResource("Resource_dvyqs"),
+"13": SubResource("Resource_cqnmh"),
+"14": SubResource("Resource_enrsu"),
+"15": SubResource("Resource_a1x27"),
+"16": SubResource("Resource_ygsyd"),
+"17": SubResource("Resource_eryfb")
+}
+metadata/_latest_layer = ""

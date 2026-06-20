@@ -1,0 +1,317 @@
+[gd_scene format=3 uid="uid://cqdviqxnbqtk"]
+
+[ext_resource type="Script" uid="uid://bccvnd7756c6l" path="res://battle.gd" id="1_dw4jg"]
+[ext_resource type="Texture2D" uid="uid://dk2uqslqe8bht" path="res://Diseño/BATTLEFIELDTEST.png" id="1_oxp8w"]
+[ext_resource type="Texture2D" uid="uid://day15o5vw0ncl" path="res://Diseño/ENEMYTEST.png" id="2_7sfm4"]
+[ext_resource type="FontFile" uid="uid://kma8saiwfwm3" path="res://Fuente/undertale-font-rus-eng.otf/undertale-font-rus-eng.otf" id="3_6t8i5"]
+[ext_resource type="Texture2D" uid="uid://cfkjrc2bc6e7s" path="res://Diseño/ARROW.png" id="4_dw4jg"]
+[ext_resource type="Texture2D" uid="uid://dsawt0n6v38tr" path="res://Diseño/CHARACTERFACETEST2.0.png" id="5_0npn6"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_i431l"]
+bg_color = Color(0.7096553, 0.5550919, 0.5471879, 1)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0, 0, 0, 1)
+border_blend = true
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_6t8i5"]
+bg_color = Color(0.22225627, 0.53640234, 0.3293208, 1)
+border_width_left = 1
+border_width_top = 1
+border_width_bottom = 1
+border_color = Color(0, 0, 0, 1)
+border_blend = true
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_dw4jg"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_ol6im"]
+bg_color = Color(0, 0, 0, 1)
+border_width_left = 4
+border_width_top = 4
+border_width_right = 4
+border_width_bottom = 4
+shadow_color = Color(0, 0, 0, 0.21568628)
+shadow_size = 5
+shadow_offset = Vector2(5, 5)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_0npn6"]
+bg_color = Color(0.4937719, 0.76044595, 0.428551, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_mhv3b"]
+bg_color = Color(0.6, 0.58431375, 0.7058824, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_lcjiy"]
+bg_color = Color(0.17478713, 0.5291492, 0.36791477, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_b1i6x"]
+bg_color = Color(0, 0, 0, 1)
+border_width_left = 4
+border_width_top = 4
+border_width_right = 4
+border_width_bottom = 4
+shadow_color = Color(0, 0, 0, 0.29411766)
+shadow_size = 10
+shadow_offset = Vector2(5, 5)
+
+[sub_resource type="Animation" id="Animation_sl0w2"]
+resource_name = "ARROWANIMATION"
+length = 0.9
+loop_mode = 1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("TEXTBOX/TextureRect:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.05, 0.1, 0.15, 0.2, 0.25, 0.3, 0.35000002, 0.4, 0.45000002, 0.5, 0.55, 0.6, 0.65000004, 0.70000005, 0.76666665, 0.8333333),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
+"update": 0,
+"values": [Vector2(298, 156), Vector2(298, 148), Vector2(298, 145), Vector2(298, 148), Vector2(298, 151), Vector2(298, 154), Vector2(298, 156), Vector2(298, 148), Vector2(298, 145), Vector2(298, 148), Vector2(298, 151), Vector2(298, 154), Vector2(298, 156), Vector2(298, 148), Vector2(298, 145), Vector2(298, 148), Vector2(298, 156)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("TEXTBOX/TextureRect:rotation")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(-0.033333335, 0.05, 0.1, 0.15, 0.2, 0.25, 0.3, 0.35000002, 0.4, 0.45000002, 0.5, 0.55, 0.6, 0.65000004, 0.70000005, 0.75, 0.8, 0.85, 0.9),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
+"update": 0,
+"values": [0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0]
+}
+
+[sub_resource type="Animation" id="Animation_elvfr"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("TEXTBOX/TextureRect:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(298, 156)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("TEXTBOX/TextureRect:rotation")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [0.0]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_4s0ev"]
+_data = {
+&"ARROWANIMATION": SubResource("Animation_sl0w2"),
+&"RESET": SubResource("Animation_elvfr")
+}
+
+[node name="Battle" type="Node2D" unique_id=122577335]
+script = ExtResource("1_dw4jg")
+metadata/_edit_vertical_guides_ = [-15.0]
+
+[node name="Background" type="TextureRect" parent="." unique_id=852169304]
+offset_left = 3.0
+offset_top = 4.0
+offset_right = 1018.0
+offset_bottom = 464.0
+texture = ExtResource("1_oxp8w")
+
+[node name="EnemyVollstandig" type="VBoxContainer" parent="." unique_id=145935185]
+offset_left = 476.0
+offset_top = 24.0
+offset_right = 613.0
+offset_bottom = 225.0
+
+[node name="Enemy" type="TextureRect" parent="EnemyVollstandig" unique_id=85776287]
+layout_mode = 2
+texture = ExtResource("2_7sfm4")
+
+[node name="ProgressBar" type="ProgressBar" parent="EnemyVollstandig" unique_id=1000407826]
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_styles/background = SubResource("StyleBoxFlat_i431l")
+theme_override_styles/fill = SubResource("StyleBoxFlat_6t8i5")
+step = 1.0
+value = 50.0
+show_percentage = false
+
+[node name="Label" type="Label" parent="EnemyVollstandig/ProgressBar" unique_id=1300743902]
+layout_mode = 0
+offset_left = 33.0
+offset_right = 104.0
+offset_bottom = 49.0
+theme_override_colors/font_color = Color(0.71305895, 0.9291867, 0.9293304, 1)
+theme_override_colors/font_shadow_color = Color(0, 0, 0, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/shadow_offset_x = 1
+theme_override_constants/shadow_offset_y = 1
+theme_override_constants/shadow_outline_size = 0
+theme_override_styles/focus = SubResource("StyleBoxEmpty_dw4jg")
+text = "HP 25/50
+"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="ActionPanel" type="Panel" parent="." unique_id=177002971]
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = 8.0
+offset_top = 29.0
+offset_right = 343.0
+offset_bottom = 226.0
+grow_horizontal = 0
+size_flags_horizontal = 8
+size_flags_vertical = 8
+theme_override_styles/panel = SubResource("StyleBoxFlat_ol6im")
+
+[node name="Actions" type="HBoxContainer" parent="ActionPanel" unique_id=132222709]
+layout_mode = 1
+offset_left = 11.0
+offset_top = 14.0
+offset_right = 319.0
+offset_bottom = 61.0
+
+[node name="RUN" type="Button" parent="ActionPanel/Actions" unique_id=1071899893]
+custom_minimum_size = Vector2(100, 25)
+layout_mode = 2
+mouse_default_cursor_shape = 2
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_fonts/font = ExtResource("3_6t8i5")
+theme_override_styles/normal = SubResource("StyleBoxFlat_0npn6")
+theme_override_styles/hover = SubResource("StyleBoxFlat_mhv3b")
+text = "RUN"
+
+[node name="ATTACK" type="Button" parent="ActionPanel/Actions" unique_id=1196865640]
+custom_minimum_size = Vector2(100, 25)
+layout_mode = 2
+mouse_default_cursor_shape = 2
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_fonts/font = ExtResource("3_6t8i5")
+theme_override_styles/normal = SubResource("StyleBoxFlat_0npn6")
+theme_override_styles/hover = SubResource("StyleBoxFlat_mhv3b")
+text = "ATTACK
+"
+
+[node name="DEFEND" type="Button" parent="ActionPanel/Actions" unique_id=1058415771]
+custom_minimum_size = Vector2(100, 25)
+layout_mode = 2
+mouse_default_cursor_shape = 2
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_fonts/font = ExtResource("3_6t8i5")
+theme_override_styles/normal = SubResource("StyleBoxFlat_0npn6")
+theme_override_styles/hover = SubResource("StyleBoxFlat_mhv3b")
+text = "DEFEND
+"
+
+[node name="PLAYERPANEL" type="Panel" parent="." unique_id=130364596]
+anchors_preset = 12
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 20.0
+offset_top = 338.0
+offset_right = 20.0
+offset_bottom = 430.0
+grow_horizontal = 2
+grow_vertical = 0
+size_flags_vertical = 8
+theme_override_styles/panel = SubResource("StyleBoxFlat_lcjiy")
+
+[node name="HBoxContainer" type="HBoxContainer" parent="PLAYERPANEL" unique_id=1169172786]
+layout_mode = 1
+offset_left = 19.0
+offset_top = 14.0
+offset_right = 156.0
+offset_bottom = 37.0
+
+[node name="Label" type="Label" parent="PLAYERPANEL/HBoxContainer" unique_id=475672544]
+layout_mode = 2
+theme_override_fonts/font = ExtResource("3_6t8i5")
+text = "BEN"
+
+[node name="ProgressBar" type="ProgressBar" parent="PLAYERPANEL/HBoxContainer" unique_id=1347943638]
+custom_minimum_size = Vector2(100, 1)
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_colors/font_color = Color(0.95, 0.95, 0.95, 1)
+theme_override_styles/background = SubResource("StyleBoxFlat_i431l")
+theme_override_styles/fill = SubResource("StyleBoxFlat_6t8i5")
+step = 1.0
+value = 50.0
+show_percentage = false
+
+[node name="Label" type="Label" parent="PLAYERPANEL/HBoxContainer/ProgressBar" unique_id=3708101]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 1.0
+anchor_top = 0.5
+anchor_right = 1.0
+anchor_bottom = 0.5
+offset_left = 6.0
+offset_top = -13.5
+offset_right = 77.0
+offset_bottom = 35.5
+theme_override_colors/font_color = Color(0.71305895, 0.9291867, 0.9293304, 1)
+theme_override_colors/font_shadow_color = Color(0, 0, 0, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/shadow_offset_x = 1
+theme_override_constants/shadow_offset_y = 1
+theme_override_constants/shadow_outline_size = 0
+theme_override_fonts/font = ExtResource("3_6t8i5")
+theme_override_styles/focus = SubResource("StyleBoxEmpty_dw4jg")
+text = "HP 25/50
+"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="TEXTBOX" type="Panel" parent="." unique_id=1895931018]
+offset_left = 651.0
+offset_top = 22.0
+offset_right = 995.0
+offset_bottom = 227.0
+theme_override_styles/panel = SubResource("StyleBoxFlat_b1i6x")
+
+[node name="Label" type="Label" parent="TEXTBOX" unique_id=1922582058]
+layout_mode = 0
+offset_left = 37.0
+offset_top = 28.0
+offset_right = 326.0
+offset_bottom = 100.0
+theme_override_fonts/font = ExtResource("3_6t8i5")
+theme_override_font_sizes/font_size = 25
+text = "AMALGAM1 appears!"
+
+[node name="TextureRect" type="TextureRect" parent="TEXTBOX" unique_id=1170279502]
+layout_mode = 1
+anchors_preset = -1
+anchor_right = 0.116000004
+anchor_bottom = 0.19500001
+offset_left = 298.0
+offset_top = 156.0
+offset_right = 292.096
+offset_bottom = 146.025
+texture = ExtResource("4_dw4jg")
+
+[node name="TextureRect" type="TextureRect" parent="." unique_id=217765240]
+offset_left = 109.0
+offset_top = 99.0
+offset_right = 242.0
+offset_bottom = 214.0
+texture = ExtResource("5_0npn6")
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=1867877193]
+libraries/ = SubResource("AnimationLibrary_4s0ev")
+autoplay = &"ARROWANIMATION"

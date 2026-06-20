@@ -1,0 +1,7 @@
+[gd_resource type="StyleBoxTexture" format=3 uid="uid://djv6hep04gxyh"]
+
+[ext_resource type="Texture2D" uid="uid://uamf2jk2t7at" path="res://Design/Sin título.png" id="1_l2s8v"]
+
+[resource]
+texture = ExtResource("1_l2s8v")
+region_rect = Rect2(-7.1839256, -2.8490143, 61.480816, 52.33889)
