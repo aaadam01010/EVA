@@ -1,0 +1,11 @@
+set {name_player} = ""
+Ben: Hola!
+- Hola!
+Ben: De donde vienes?
+- De mi casa lol
+	Ben: Jaja, no das risa.
+- No te incumbe
+	Ben: Okay...
+Ben: ¿Y como te llamas?
+[text_input text="Mi nombre es..." var="name_player"]
+Ben: ¡Un placer conocerte, {name_player}!

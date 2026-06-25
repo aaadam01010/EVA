@@ -1,0 +1,19 @@
+[gd_scene format=3 uid="uid://snpkwag3eym3"]
+
+[ext_resource type="Script" uid="uid://cvt1gdw0pby4" path="res://Scripts/ObjetoInteractuable.gd" id="1_5c2qf"]
+[ext_resource type="Texture2D" uid="uid://cjurqaxc2kd2a" path="res://Player/Captura de pantalla 2026-06-07 192833.png" id="2_3xffu"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_o7bo3"]
+size = Vector2(99, 117.5)
+
+[node name="Area2D" type="Area2D" unique_id=613492118]
+script = ExtResource("1_5c2qf")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1289100655]
+position = Vector2(-3.8146973e-06, -4.0000076)
+scale = Vector2(0.25896057, 0.24264705)
+texture = ExtResource("2_3xffu")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=325188468]
+position = Vector2(-4, -2)
+shape = SubResource("RectangleShape2D_o7bo3")

@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://chqek3l6xklg0"]
 
-[ext_resource type="Script" uid="uid://d25jp4rvcpxv3" path="res://Scenes/Combat/Combat.gd" id="1_30ayk"]
+[ext_resource type="Script" uid="uid://d25jp4rvcpxv3" path="res://Scripts/Combat.gd" id="1_30ayk"]
 
 [node name="Combat" type="Node2D" unique_id=1961041503]
 

@@ -11,9 +11,8 @@ config_version=5
 [application]
 
 config/name="Proyecto de animación (Dialogic incluido)"
-run/main_scene="uid://cfwxghnkme8us"
+run/main_scene="uid://dvlev4rdreo68"
 config/features=PackedStringArray("4.6", "Forward Plus")
-config/icon="res://icon.svg"
 
 [autoload]
 
@@ -23,22 +22,15 @@ Dialogic="*uid://ds2q0uclmolvu"
 
 directories/dch_directory={
 "BattleTest/character": "res://BattleTest/character.dch",
-"TrueCharacter": "res://Dialogues/TrueCharacter.dch",
-"character": "res://Dialogues/character.dch"
+"Ben": "res://Design/Ben.dch"
 }
 directories/dtl_directory={
 "BattleTest/timeline": "res://BattleTest/timeline.dtl",
-"Dialogues/timeline": "res://Dialogues/timeline.dtl",
-"Presentacion": "res://Presentacion.dtl",
-"TrueTimeline": "res://Dialogues/TrueTimeline.dtl",
-"timeline": "res://timeline.dtl"
+"BenD1": "res://Design/BenD1.dtl"
 }
-layout/style_directory={
-"": "res://Dialogues/New_File.tres",
-"New_File": "res://Dialogues/New_File.tres"
-}
-layout/style_list=["res://Dialogues/New_File.tres"]
-layout/default_style="res://Dialogues/New_File.tres"
+layout/style_directory={}
+layout/style_list=[""]
+layout/default_style=""
 extensions_folder="res://addons/dialogic_additions"
 text/letter_speed=0.01
 text/initial_text_reveal_skippable=true
@@ -73,7 +65,9 @@ audio/channel_defaults={
 }
 }
 glossary/default_case_sensitive=true
-variables={}
+variables={
+"name_player": ""
+}
 
 [editor_plugins]
 

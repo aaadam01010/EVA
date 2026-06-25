@@ -3,14 +3,12 @@ extends Node2D
 @onready var textbox = $TEXTBOX/Label
 
 # Tu lista de textos reales para la batalla
-var dialogos = ["AMALGAM1 appears!", "Choose your strategy"]
 var dialogos = ["AMALGAM1 appears!", "Choose your
  strategy"]
 var frase_actual = 0
 
 func _ready() -> void:
 	# Muestra el primer texto ("AMALGAM1 appears!") al iniciar
-	textbox.text = ["frase_actual"]
 	textbox.text = dialogos[frase_actual]
 
 func _input(event: InputEvent) -> void:

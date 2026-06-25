@@ -8,18 +8,17 @@ const FRICTION = 500
 @onready var animationTree = $AnimationTree
 @onready var animationState = animationTree.get("parameters/playback")
 
-# Variable para activar/desactivar el movimiento desde el NPC u objetos
+# Variable para activar/desactivar el movimiento desde el NPC
 var puede_moverse: bool = true
 
 func _physics_process(delta):
-	# Si no puede moverse, frena al personaje, pone Idle y sale de la función
+	# Si no puede moverse, frena al personaje, pone animación de Idle y sale del proceso
 	if not puede_moverse:
 		animationState.travel("Idle")
 		velocity = velocity.move_toward(Vector2.ZERO, FRICTION * delta)
-		move_and_slide()
-		return # Detiene la ejecución aquí para ignorar los botones de abajo
+		#move_and_slide()
+		return # Detiene la ejecución aquí para ignorar los inputs de abajo
 	
-	# Cálculo del movimiento normal
 	var input_vector = Vector2.ZERO
 	input_vector.x = Input.get_action_strength("ui_right") - Input.get_action_strength("ui_left")
 	input_vector.y = Input.get_action_strength("ui_down") - Input.get_action_strength("ui_up")
@@ -35,3 +34,7 @@ func _physics_process(delta):
 		velocity = velocity.move_toward(Vector2.ZERO, FRICTION * delta)
 	
 	move_and_slide()
+
+
+func _on_area_2d_2_area_shape_entered(area_rid: RID, area: Area2D, area_shape_index: int, local_shape_index: int) -> void:
+	pass # Replace with function body.

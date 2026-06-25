@@ -1,4 +1,4 @@
-[gd_resource type="Resource" script_class="DialogicStyle" format=3 uid="uid://bhal5ujbrj7k8"]
+[gd_resource type="Resource" script_class="DialogicStyle" format=3 uid="uid://cuhy81rvq8pm5"]
 
 [ext_resource type="PackedScene" uid="uid://cqpb3ie51rwl5" path="res://addons/dialogic/Modules/DefaultLayoutParts/Base_Default/default_layout_base.tscn" id="1_tikax"]
 [ext_resource type="Script" uid="uid://bwg6yncmh2cml" path="res://addons/dialogic/Resources/dialogic_style_layer.gd" id="2_jsncl"]
@@ -12,51 +12,47 @@
 [ext_resource type="PackedScene" uid="uid://lx24i8fl6uo" path="res://addons/dialogic/Modules/DefaultLayoutParts/Layer_History/history_layer.tscn" id="10_q46ty"]
 [ext_resource type="Script" uid="uid://dv08k6ljua6fm" path="res://addons/dialogic/Resources/dialogic_style.gd" id="11_uos2s"]
 
-[sub_resource type="Resource" id="Resource_yipf0"]
+[sub_resource type="Resource" id="Resource_67d2s"]
 script = ExtResource("2_jsncl")
 scene = ExtResource("1_tikax")
+overrides = {
+"global_font_size": "22.0"
+}
 
-[sub_resource type="Resource" id="Resource_rslek"]
+[sub_resource type="Resource" id="Resource_ym2af"]
 script = ExtResource("2_jsncl")
 scene = ExtResource("3_aaxr2")
 
-[sub_resource type="Resource" id="Resource_kdldc"]
+[sub_resource type="Resource" id="Resource_uk5g7"]
 script = ExtResource("2_jsncl")
 scene = ExtResource("4_0macs")
 
-[sub_resource type="Resource" id="Resource_dvyqs"]
+[sub_resource type="Resource" id="Resource_b06ta"]
 script = ExtResource("2_jsncl")
 scene = ExtResource("5_eeuq5")
 
-[sub_resource type="Resource" id="Resource_cqnmh"]
+[sub_resource type="Resource" id="Resource_yvvbo"]
 script = ExtResource("2_jsncl")
 scene = ExtResource("6_au5jw")
 overrides = {
-"text_custom_color": "Color(0.4140625, 0.11968994, 0.11968994, 1)"
+"box_color_use_global": "false",
+"box_panel": "\"res://Design/TEXTBOXX.tres\"",
+"text_size": "14.0"
 }
 
-[sub_resource type="Resource" id="Resource_enrsu"]
+[sub_resource type="Resource" id="Resource_n33j1"]
 script = ExtResource("2_jsncl")
 scene = ExtResource("7_88e7f")
-overrides = {
-"extra_custom_color": "Color(0.2578125, 0.033233643, 0.033233643, 1)",
-"text_color_mode": "2",
-"text_custom_color": "Color(0.3515625, 0.19363403, 0.19363403, 1)",
-"title_custom_color": "Color(0.37890625, 0.25753784, 0.25753784, 1)"
-}
 
-[sub_resource type="Resource" id="Resource_a1x27"]
+[sub_resource type="Resource" id="Resource_3sqkx"]
 script = ExtResource("2_jsncl")
 scene = ExtResource("8_eartd")
-overrides = {
-"text_color_custom": "Color(0.2890625, 0.11856079, 0.11856079, 1)"
-}
 
-[sub_resource type="Resource" id="Resource_ygsyd"]
+[sub_resource type="Resource" id="Resource_y8ejv"]
 script = ExtResource("2_jsncl")
 scene = ExtResource("9_wmohu")
 
-[sub_resource type="Resource" id="Resource_eryfb"]
+[sub_resource type="Resource" id="Resource_7o3fh"]
 script = ExtResource("2_jsncl")
 scene = ExtResource("10_q46ty")
 
@@ -65,14 +61,14 @@ script = ExtResource("11_uos2s")
 name = "New_File"
 layer_list = Array[String](["10", "11", "12", "13", "14", "15", "16", "17"])
 layer_info = {
-"": SubResource("Resource_yipf0"),
-"10": SubResource("Resource_rslek"),
-"11": SubResource("Resource_kdldc"),
-"12": SubResource("Resource_dvyqs"),
-"13": SubResource("Resource_cqnmh"),
-"14": SubResource("Resource_enrsu"),
-"15": SubResource("Resource_a1x27"),
-"16": SubResource("Resource_ygsyd"),
-"17": SubResource("Resource_eryfb")
+"": SubResource("Resource_67d2s"),
+"10": SubResource("Resource_ym2af"),
+"11": SubResource("Resource_uk5g7"),
+"12": SubResource("Resource_b06ta"),
+"13": SubResource("Resource_yvvbo"),
+"14": SubResource("Resource_n33j1"),
+"15": SubResource("Resource_3sqkx"),
+"16": SubResource("Resource_y8ejv"),
+"17": SubResource("Resource_7o3fh")
 }
-metadata/_latest_layer = ""
+metadata/_latest_layer = "13"
