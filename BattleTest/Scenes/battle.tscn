@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://cqdviqxnbqtk"]
 
-[ext_resource type="Script" uid="uid://bccvnd7756c6l" path="res://battle.gd" id="1_dw4jg"]
+[ext_resource type="Script" uid="uid://bccvnd7756c6l" path="res://Script/battle.gd" id="1_dw4jg"]
 [ext_resource type="Texture2D" uid="uid://dk2uqslqe8bht" path="res://Diseño/BATTLEFIELDTEST.png" id="1_oxp8w"]
 [ext_resource type="Texture2D" uid="uid://day15o5vw0ncl" path="res://Diseño/ENEMYTEST.png" id="2_7sfm4"]
 [ext_resource type="FontFile" uid="uid://kma8saiwfwm3" path="res://Fuente/undertale-font-rus-eng.otf/undertale-font-rus-eng.otf" id="3_6t8i5"]

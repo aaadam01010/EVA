@@ -13,24 +13,21 @@ config_version=5
 config/name="Nuevo Proyecto de Juego"
 run/main_scene="uid://cqdviqxnbqtk"
 config/features=PackedStringArray("4.6", "Forward Plus")
-config/icon="res://icon.svg"
 
 [autoload]
 
 Dialogic="*uid://ds2q0uclmolvu"
+Global="*uid://b1dhcs7eo2w2r"
 
 [dialogic]
 
 directories/dch_directory={
-"character": "res://character.dch"
+"character": "res://Diseño/character.dch"
 }
 directories/dtl_directory={
-"timeline": "res://timeline.dtl"
+"timeline": "res://Diseño/timeline.dtl"
 }
-layout/style_directory={
-"": "res://New_File.tres",
-"New_File": "res://New_File.tres"
-}
+layout/style_directory={}
 layout/style_list=["res://New_File.tres"]
 layout/default_style="res://New_File.tres"
 extensions_folder="res://addons/dialogic_additions"

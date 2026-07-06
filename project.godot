@@ -10,27 +10,35 @@ config_version=5
 
 [application]
 
-config/name="Proyecto de animación (Dialogic incluido)"
+config/name="Proyecto EVA RPG"
 run/main_scene="uid://dvlev4rdreo68"
 config/features=PackedStringArray("4.6", "Forward Plus")
 
 [autoload]
 
 Dialogic="*uid://ds2q0uclmolvu"
+Global="*uid://b1dhcs7eo2w2r"
 
 [dialogic]
 
 directories/dch_directory={
-"BattleTest/character": "res://BattleTest/character.dch",
-"Ben": "res://Design/Ben.dch"
+"Ben": "res://Design/Ben.dch",
+"Diseño/character": "res://Combat/Diseño/character.dch",
+"Lamin": "res://Lamin.dch",
+"character": "res://BattleTest/Diseño/character.dch"
 }
 directories/dtl_directory={
-"BattleTest/timeline": "res://BattleTest/timeline.dtl",
-"BenD1": "res://Design/BenD1.dtl"
+"BenD1": "res://Design/BenD1.dtl",
+"Diseño/timeline": "res://Combat/Diseño/timeline.dtl",
+"Inicio_Batalla_Amalgama": "res://Inicio_Batalla_Amalgama.dtl",
+"timeline": "res://BattleTest/Diseño/timeline.dtl"
 }
-layout/style_directory={}
-layout/style_list=[""]
-layout/default_style=""
+layout/style_directory={
+"": "res://EVAtextbox.tres",
+"EVAtextbox": "res://EVAtextbox.tres"
+}
+layout/style_list=["res://EVAtextbox.tres"]
+layout/default_style="res://EVAtextbox.tres"
 extensions_folder="res://addons/dialogic_additions"
 text/letter_speed=0.01
 text/initial_text_reveal_skippable=true

@@ -36,5 +36,5 @@ func _physics_process(delta):
 	move_and_slide()
 
 
-func _on_area_2d_2_area_shape_entered(area_rid: RID, area: Area2D, area_shape_index: int, local_shape_index: int) -> void:
-	pass # Replace with function body.
+func _on_area_2d_2_area_shape_entered(_area_rid: RID, _area: Area2D, _area_shape_index: int, _local_shape_index: int) -> void:
+	pass

@@ -5,16 +5,18 @@
 [sub_resource type="PhysicsMaterial" id="PhysicsMaterial_3npdc"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_3npdc"]
-size = Vector2(40, 26)
+size = Vector2(41, 29)
 
 [node name="StaticBody2D" type="StaticBody2D" unique_id=883661186]
+y_sort_enabled = true
 physics_material_override = SubResource("PhysicsMaterial_3npdc")
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=180257043]
-position = Vector2(-3.8146973e-06, 0.99998474)
-scale = Vector2(0.14605732, 0.47058827)
+y_sort_enabled = true
+position = Vector2(0, 1.0000038)
+scale = Vector2(0.14605732, 0.22549018)
 texture = ExtResource("1_3npdc")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=715423825]
-position = Vector2(0, 84)
+position = Vector2(0.5, 31.5)
 shape = SubResource("RectangleShape2D_3npdc")
