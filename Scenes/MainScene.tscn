@@ -2,7 +2,7 @@
 
 [ext_resource type="PackedScene" uid="uid://cvhh1pyphmxxc" path="res://Scenes/Entites/player.tscn" id="1_nhkr4"]
 [ext_resource type="Script" uid="uid://vg0uaplx5ftt" path="res://Scripts/CombatDetection.gd" id="2_7rqgy"]
-[ext_resource type="Texture2D" uid="uid://cjurqaxc2kd2a" path="res://Player/Captura de pantalla 2026-06-07 192833.png" id="3_qxria"]
+[ext_resource type="Texture2D" uid="uid://cjurqaxc2kd2a" path="res://Player/enemyt.png" id="3_qxria"]
 [ext_resource type="PackedScene" uid="uid://snpkwag3eym3" path="res://Scenes/Entites/NPCtest.tscn" id="4_7rqgy"]
 [ext_resource type="PackedScene" uid="uid://dt1nhihfosirw" path="res://Scenes/Entites/static_body.tscn" id="5_qxria"]
 

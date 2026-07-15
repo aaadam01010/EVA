@@ -1,0 +1,50 @@
+[gd_scene format=3 uid="uid://dhvbcr0tmpdjc"]
+
+[ext_resource type="Script" uid="uid://oliv4l8q7cj4" path="res://Scripts/game_over.gd" id="1_k52d1"]
+[ext_resource type="FontFile" uid="uid://ohdojcol2bai" path="res://Design/determination.ttf" id="2_ktc4i"]
+
+[node name="Game Over" type="Control" unique_id=1026504540]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_k52d1")
+
+[node name="ColorRect" type="ColorRect" parent="." unique_id=1754649127]
+layout_mode = 0
+offset_right = 1154.0
+offset_bottom = 646.0
+color = Color(0, 0, 0, 1)
+
+[node name="Label" type="Label" parent="." unique_id=1582898709]
+layout_mode = 0
+offset_left = 411.0
+offset_top = 283.0
+offset_right = 731.0
+offset_bottom = 369.0
+theme_override_fonts/font = ExtResource("2_ktc4i")
+theme_override_font_sizes/font_size = 64
+text = "GAME OVER"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="VBoxContainer" type="VBoxContainer" parent="." unique_id=1552697960]
+layout_mode = 1
+anchors_preset = -1
+anchor_right = 0.035
+anchor_bottom = 0.062000003
+offset_left = 427.0
+offset_top = 388.0
+offset_right = 679.68
+offset_bottom = 599.824
+theme_override_constants/separation = 20
+
+[node name="ButtonRetry" type="Button" parent="VBoxContainer" unique_id=958821262]
+layout_mode = 2
+text = "Retry"
+
+[node name="ButtonMenu" type="Button" parent="VBoxContainer" unique_id=1604091838]
+layout_mode = 2
+text = "Main Menu"

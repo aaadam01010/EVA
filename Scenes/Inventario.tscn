@@ -1,0 +1,39 @@
+[gd_scene format=3 uid="uid://tcrar03ympti"]
+
+[ext_resource type="Script" uid="uid://8x88kg0kd6jn" path="res://Scripts/inventario.gd" id="1_i5wj1"]
+
+[node name="Inventario" type="CanvasLayer" unique_id=63465807]
+visible = false
+script = ExtResource("1_i5wj1")
+
+[node name="ColorRect" type="ColorRect" parent="." unique_id=1561580961]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0, 0, 0, 1)
+
+[node name="Panel" type="Panel" parent="ColorRect" unique_id=828692925]
+layout_mode = 0
+offset_left = 383.0
+offset_top = 55.0
+offset_right = 783.0
+offset_bottom = 606.0
+
+[node name="VBoxContainer" type="VBoxContainer" parent="ColorRect/Panel" unique_id=427363394]
+layout_mode = 0
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="Label" type="Label" parent="ColorRect/Panel/VBoxContainer" unique_id=1123940717]
+layout_mode = 2
+text = "BEN LV 1 HP 20 / 20"
+horizontal_alignment = 1
+
+[node name="HSeparator" type="HSeparator" parent="ColorRect/Panel/VBoxContainer" unique_id=425777217]
+layout_mode = 2
+
+[node name="ItemList" type="ItemList" parent="ColorRect/Panel/VBoxContainer" unique_id=335026644]
+layout_mode = 2
+max_columns = 4

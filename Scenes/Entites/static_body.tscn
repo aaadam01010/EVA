@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://dt1nhihfosirw"]
 
-[ext_resource type="Texture2D" uid="uid://cjurqaxc2kd2a" path="res://Player/Captura de pantalla 2026-06-07 192833.png" id="1_3npdc"]
+[ext_resource type="Texture2D" uid="uid://cjurqaxc2kd2a" path="res://Player/enemyt.png" id="1_3npdc"]
 
 [sub_resource type="PhysicsMaterial" id="PhysicsMaterial_3npdc"]
 

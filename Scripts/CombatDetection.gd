@@ -1,8 +1,7 @@
 extends Area2D
 
 func _on_body_entered(body):
-	if body.name == "Player": # O la variable que uses para detectar al jugador
-		# Aquí le pasamos los datos: Nombre, Vida, Ruta del Sprite, y la escena actual
+	if body.name == "Player": 
 		Global.iniciar_batalla(
 			"Lamine", 
 			150, 

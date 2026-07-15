@@ -71,10 +71,10 @@ texture = ExtResource("1_oxp8w")
 
 [node name="ProgressBar" type="ProgressBar" parent="." unique_id=1000407826]
 layout_mode = 0
-offset_left = 463.0
-offset_top = 203.0
-offset_right = 595.0
-offset_bottom = 243.0
+offset_left = 358.0
+offset_top = 335.0
+offset_right = 717.0
+offset_bottom = 375.0
 size_flags_vertical = 3
 theme_override_styles/background = SubResource("StyleBoxFlat_i431l")
 theme_override_styles/fill = SubResource("StyleBoxFlat_6t8i5")
@@ -84,10 +84,10 @@ show_percentage = false
 
 [node name="Container" type="PanelContainer" parent="." unique_id=2085883543]
 layout_mode = 0
-offset_left = 510.0
-offset_top = 149.0
-offset_right = 550.0
-offset_bottom = 189.0
+offset_left = 512.0
+offset_top = 198.0
+offset_right = 552.0
+offset_bottom = 238.0
 
 [node name="Enemytest" type="Sprite2D" parent="Container" unique_id=882161125]
 position = Vector2(18, -42)
@@ -97,29 +97,23 @@ layout_mode = 1
 anchors_preset = 1
 anchor_left = 1.0
 anchor_right = 1.0
-offset_left = 54.0
-offset_top = 45.0
-offset_right = 398.0
-offset_bottom = 240.0
+offset_left = -1.0
+offset_top = 387.0
+offset_right = 1154.0
+offset_bottom = 650.0
 grow_horizontal = 0
 size_flags_horizontal = 8
 size_flags_vertical = 8
+mouse_filter = 2
 theme_override_styles/panel = SubResource("StyleBoxFlat_ol6im")
-
-[node name="TextureRect" type="TextureRect" parent="ActionPanel" unique_id=217765240]
-layout_mode = 0
-offset_left = 101.0
-offset_top = 70.0
-offset_right = 234.0
-offset_bottom = 185.0
-texture = ExtResource("5_0npn6")
 
 [node name="Actions" type="HBoxContainer" parent="ActionPanel" unique_id=132222709]
 layout_mode = 1
 offset_left = 11.0
-offset_top = 14.0
-offset_right = 319.0
+offset_top = 30.0
+offset_right = 423.0
 offset_bottom = 61.0
+mouse_filter = 2
 
 [node name="RUN" type="Button" parent="ActionPanel/Actions" unique_id=1071899893]
 custom_minimum_size = Vector2(100, 25)
@@ -153,6 +147,25 @@ theme_override_styles/hover = SubResource("StyleBoxFlat_mhv3b")
 text = "DEFEND
 "
 
+[node name="OBJECT" type="Button" parent="ActionPanel/Actions" unique_id=98874161]
+custom_minimum_size = Vector2(100, 25)
+layout_mode = 2
+mouse_default_cursor_shape = 2
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_fonts/font = ExtResource("3_6t8i5")
+theme_override_styles/normal = SubResource("StyleBoxFlat_0npn6")
+theme_override_styles/hover = SubResource("StyleBoxFlat_mhv3b")
+text = "OBJECT
+"
+
+[node name="TextureRect" type="TextureRect" parent="ActionPanel" unique_id=217765240]
+layout_mode = 0
+offset_left = 894.0
+offset_top = 43.0
+offset_right = 1114.0
+offset_bottom = 230.0
+texture = ExtResource("5_0npn6")
+
 [node name="PLAYERPANEL" type="Panel" parent="." unique_id=130364596]
 layout_mode = 1
 anchors_preset = 12
@@ -166,14 +179,19 @@ offset_bottom = 430.0
 grow_horizontal = 2
 grow_vertical = 0
 size_flags_vertical = 8
+mouse_filter = 2
 theme_override_styles/panel = SubResource("StyleBoxFlat_lcjiy")
 
 [node name="HBoxContainer" type="HBoxContainer" parent="PLAYERPANEL" unique_id=1169172786]
 layout_mode = 1
-offset_left = 19.0
-offset_top = 14.0
-offset_right = 156.0
-offset_bottom = 37.0
+anchors_preset = -1
+anchor_top = 1.588
+anchor_bottom = 1.588
+offset_left = 20.0
+offset_top = -128.09601
+offset_right = 207.0
+offset_bottom = -109.09601
+mouse_filter = 2
 
 [node name="Label" type="Label" parent="PLAYERPANEL/HBoxContainer" unique_id=475672544]
 layout_mode = 2
@@ -187,7 +205,6 @@ size_flags_vertical = 3
 theme_override_colors/font_color = Color(0.95, 0.95, 0.95, 1)
 theme_override_styles/background = SubResource("StyleBoxFlat_i431l")
 theme_override_styles/fill = SubResource("StyleBoxFlat_6t8i5")
-step = 1.0
 value = 100.0
 show_percentage = false
 
@@ -196,3 +213,6 @@ libraries/ = SubResource("AnimationLibrary_4s0ev")
 autoplay = &"ARROWANIMATION"
 
 [connection signal="pressed" from="ActionPanel/Actions/RUN" to="." method="_on_run_pressed"]
+[connection signal="pressed" from="ActionPanel/Actions/ATTACK" to="." method="_on_attack_pressed"]
+[connection signal="pressed" from="ActionPanel/Actions/DEFEND" to="." method="_on_defend_pressed"]
+[connection signal="pressed" from="ActionPanel/Actions/OBJECT" to="." method="_on_button_objeto_pressed"]

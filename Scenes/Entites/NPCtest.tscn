@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://snpkwag3eym3"]
 
 [ext_resource type="Script" uid="uid://cvt1gdw0pby4" path="res://Scripts/ObjetoInteractuable.gd" id="1_5c2qf"]
-[ext_resource type="Texture2D" uid="uid://cjurqaxc2kd2a" path="res://Player/Captura de pantalla 2026-06-07 192833.png" id="2_3xffu"]
+[ext_resource type="Texture2D" uid="uid://cjurqaxc2kd2a" path="res://Player/enemyt.png" id="2_3xffu"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_o7bo3"]
 size = Vector2(99, 117.5)
