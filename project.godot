@@ -19,6 +19,7 @@ config/features=PackedStringArray("4.6", "Forward Plus")
 Dialogic="*uid://ds2q0uclmolvu"
 Global="*uid://b1dhcs7eo2w2r"
 InventarioGlobal="*uid://tcrar03ympti"
+SaveSystem="*uid://wd5y576obyeu"
 
 [dialogic]
 

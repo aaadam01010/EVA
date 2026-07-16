@@ -1,0 +1,17 @@
+[gd_scene format=3 uid="uid://3vm6dg56tk8j"]
+
+[ext_resource type="Texture2D" uid="uid://dhi0n028v4cep" path="res://Design/pixel-star-removebg-preview.png" id="1_5f4c7"]
+[ext_resource type="Script" uid="uid://0f8dt6u4v7j" path="res://Scripts/estrella_guardado.gd" id="1_od4vh"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_od4vh"]
+radius = 23.47
+
+[node name="EstrellaGuardado" type="Area2D" unique_id=622423778]
+script = ExtResource("1_od4vh")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1761307079]
+shape = SubResource("CircleShape2D_od4vh")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1162428129]
+scale = Vector2(0.092, 0.09)
+texture = ExtResource("1_5f4c7")

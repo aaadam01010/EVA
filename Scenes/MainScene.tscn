@@ -5,6 +5,7 @@
 [ext_resource type="Texture2D" uid="uid://cjurqaxc2kd2a" path="res://Player/enemyt.png" id="3_qxria"]
 [ext_resource type="PackedScene" uid="uid://snpkwag3eym3" path="res://Scenes/Entites/NPCtest.tscn" id="4_7rqgy"]
 [ext_resource type="PackedScene" uid="uid://dt1nhihfosirw" path="res://Scenes/Entites/static_body.tscn" id="5_qxria"]
+[ext_resource type="PackedScene" uid="uid://3vm6dg56tk8j" path="res://Scenes/Entites/EstrellaGuardado.tscn" id="6_y4jh7"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_h64my"]
 radius = 63.788715
@@ -33,5 +34,8 @@ timeline_name = "BenD1"
 
 [node name="StaticBody2D" parent="." unique_id=883661186 instance=ExtResource("5_qxria")]
 position = Vector2(-110, 176)
+
+[node name="EstrellaGuardado" parent="." unique_id=622423778 instance=ExtResource("6_y4jh7")]
+position = Vector2(137, -114)
 
 [connection signal="body_entered" from="Area2D" to="Area2D" method="_on_body_entered"]

@@ -1,0 +1,11 @@
+[gd_scene format=3 uid="uid://ce55e5q4ncx26"]
+
+[ext_resource type="Texture2D" uid="uid://dhi0n028v4cep" path="res://Design/pixel-star-removebg-preview.png" id="1_437mu"]
+
+[node name="EstrellaGuardado" type="Area2D" unique_id=622423778]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1761307079]
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1162428129]
+scale = Vector2(0.1, 0.1)
+texture = ExtResource("1_437mu")

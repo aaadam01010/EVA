@@ -1,6 +1,12 @@
 extends Node
 
 # ==========================================
+# DATOS DEL JUGADOR (para guardado)
+# ==========================================
+var nombre_jugador: String = "Ben"
+var historia_avanzada: String = "inicio" # Esto lo usaremos para saber en qué parte de la histori
+
+# ==========================================
 # VARIABLES DE ESTADO DEL ENEMIGO
 # ==========================================
 var enemigo_vida_maxima: int = 100
