@@ -8,12 +8,13 @@ var current_turn = TurnState.PLAYER
 @onready var barra_vida_enemigo = $ProgressBar
 @onready var barra_vida_ben = $PLAYERPANEL/HBoxContainer/ProgressBar
 
-@onready var botones_contenedor = $ActionPanel/Actions
+# --- CORRECCIÓN DE RUTAS (Se unificó todo a "Acciones") ---
+@onready var botones_contenedor = $PanelDeAcciones/Acciones
 
-@onready var btn_atacar = $ActionPanel/Actions/ATTACK
-@onready var btn_defender = $ActionPanel/Actions/DEFEND
-@onready var btn_huir = $ActionPanel/Actions/RUN
-@onready var btn_objeto = $ActionPanel/Actions/OBJECT
+@onready var btn_atacar = $PanelDeAcciones/Acciones/Atacar
+@onready var btn_defender = $PanelDeAcciones/Acciones/Defender
+@onready var btn_huir = $PanelDeAcciones/Acciones/Escapar
+@onready var btn_objeto = $PanelDeAcciones/Acciones/Inventario
 
 var timeline_inicio = "Inicio_Batalla_Amalgama"
 
@@ -167,11 +168,10 @@ func _on_button_objeto_pressed():
 	
 func jugador_uso_objeto():
 	print("=== TURNO DEL ENEMIGO (Tras usar objeto) ===")
-	# El inventario se cerrará solo (si descomentaste el toggle) o el jugador lo cerrará con E/X.
+	# El inventario se cerrará solo o el jugador lo cerrará con E/X.
 	# Aseguramos que los botones vuelvan a estar ocultos y pasa el turno al enemigo.
 	botones_contenedor.hide()
 	start_enemy_turn()
-
 
 # ==========================================
 # FUNCIONES AUXILIARES
@@ -209,9 +209,22 @@ func finalizar_combate():
 		print("ERROR: No se guardó la escena anterior.")
 		get_tree().change_scene_to_file("res://scenes/main.tscn")
 
-# --- REDIRECCIONES POR SI GODOT CONECTÓ LOS NOMBRES EN INGLÉS ---
-func _on_attack_pressed(): _on_button_atacar_pressed()
-func _on_defend_pressed(): _on_button_defender_pressed()
-func _on_run_pressed(): _on_button_huir_pressed()
-func _on_object_pressed() -> void:
-	pass # Replace with function body.
+# ==========================================
+# REDIRECCIONES DE SEÑALES (Mapeo inglés -> español)
+# ==========================================
+
+
+func _on_escapar_pressed() -> void:
+	_on_button_huir_pressed()
+
+
+func _on_atacar_pressed() -> void:
+	_on_button_atacar_pressed()
+
+
+func _on_inventario_pressed() -> void:
+	_on_button_objeto_pressed()
+
+
+func _on_defender_pressed() -> void:
+	_on_button_defender_pressed()

@@ -4,6 +4,10 @@
 [ext_resource type="Script" uid="uid://d25jp4rvcpxv3" path="res://Scripts/Combat.gd" id="1_pd5xk"]
 [ext_resource type="FontFile" uid="uid://kma8saiwfwm3" path="res://Combat/Fuente/undertale-font-rus-eng.otf/undertale-font-rus-eng.otf" id="3_6t8i5"]
 [ext_resource type="Texture2D" uid="uid://dsawt0n6v38tr" path="res://Combat/Diseño/CHARACTERFACETEST2.0.png" id="5_0npn6"]
+[ext_resource type="Texture2D" uid="uid://dvd2uk2d5hbex" path="res://Combat/Diseño/run_spr.png" id="5_lrv64"]
+[ext_resource type="Texture2D" uid="uid://caom0cml8l715" path="res://Combat/Diseño/attack_spr.png" id="6_qeyqd"]
+[ext_resource type="Texture2D" uid="uid://c2ulfnh5ohav0" path="res://Combat/Diseño/defend_spr.png" id="7_k7mbx"]
+[ext_resource type="Texture2D" uid="uid://d4jma36u0h8o7" path="res://Combat/Diseño/object_spr.png" id="8_upb72"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_i431l"]
 bg_color = Color(0.7096553, 0.5550919, 0.5471879, 1)
@@ -32,12 +36,6 @@ shadow_color = Color(0, 0, 0, 0.21568628)
 shadow_size = 5
 shadow_offset = Vector2(5, 5)
 
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_0npn6"]
-bg_color = Color(0.4937719, 0.76044595, 0.428551, 1)
-
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_mhv3b"]
-bg_color = Color(0.6, 0.58431375, 0.7058824, 1)
-
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_lcjiy"]
 bg_color = Color(0.17478713, 0.5291492, 0.36791477, 1)
 
@@ -55,6 +53,13 @@ _data = {
 &"RESET": SubResource("Animation_elvfr")
 }
 
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_0npn6"]
+bg_color = Color(0.4937719, 0.76044595, 0.428551, 1)
+draw_center = false
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_mhv3b"]
+bg_color = Color(0.6, 0.58431375, 0.7058824, 1)
+
 [node name="Control" type="Control" unique_id=1861844881]
 layout_mode = 3
 anchors_preset = 0
@@ -71,10 +76,10 @@ texture = ExtResource("1_oxp8w")
 
 [node name="ProgressBar" type="ProgressBar" parent="." unique_id=1000407826]
 layout_mode = 0
-offset_left = 358.0
-offset_top = 335.0
-offset_right = 717.0
-offset_bottom = 375.0
+offset_left = 672.0
+offset_top = 236.0
+offset_right = 910.0
+offset_bottom = 248.0
 size_flags_vertical = 3
 theme_override_styles/background = SubResource("StyleBoxFlat_i431l")
 theme_override_styles/fill = SubResource("StyleBoxFlat_6t8i5")
@@ -84,87 +89,36 @@ show_percentage = false
 
 [node name="Container" type="PanelContainer" parent="." unique_id=2085883543]
 layout_mode = 0
-offset_left = 512.0
-offset_top = 198.0
-offset_right = 552.0
-offset_bottom = 238.0
+offset_left = 772.0
+offset_top = 153.0
+offset_right = 812.0
+offset_bottom = 193.0
 
 [node name="Enemytest" type="Sprite2D" parent="Container" unique_id=882161125]
 position = Vector2(18, -42)
 
-[node name="ActionPanel" type="Panel" parent="." unique_id=177002971]
+[node name="ActionPanel3" type="Panel" parent="." unique_id=177002971]
 layout_mode = 1
 anchors_preset = 1
 anchor_left = 1.0
 anchor_right = 1.0
-offset_left = -1.0
-offset_top = 387.0
-offset_right = 1154.0
-offset_bottom = 650.0
+offset_left = 341.0
+offset_top = 418.0
+offset_right = 1123.0
+offset_bottom = 624.0
 grow_horizontal = 0
 size_flags_horizontal = 8
 size_flags_vertical = 8
 mouse_filter = 2
 theme_override_styles/panel = SubResource("StyleBoxFlat_ol6im")
 
-[node name="Actions" type="HBoxContainer" parent="ActionPanel" unique_id=132222709]
+[node name="0" type="HBoxContainer" parent="ActionPanel3" unique_id=132222709]
 layout_mode = 1
 offset_left = 11.0
 offset_top = 30.0
 offset_right = 423.0
 offset_bottom = 61.0
 mouse_filter = 2
-
-[node name="RUN" type="Button" parent="ActionPanel/Actions" unique_id=1071899893]
-custom_minimum_size = Vector2(100, 25)
-layout_mode = 2
-mouse_default_cursor_shape = 2
-theme_override_colors/font_color = Color(1, 1, 1, 1)
-theme_override_fonts/font = ExtResource("3_6t8i5")
-theme_override_styles/normal = SubResource("StyleBoxFlat_0npn6")
-theme_override_styles/hover = SubResource("StyleBoxFlat_mhv3b")
-text = "RUN"
-
-[node name="ATTACK" type="Button" parent="ActionPanel/Actions" unique_id=1196865640]
-custom_minimum_size = Vector2(100, 25)
-layout_mode = 2
-mouse_default_cursor_shape = 2
-theme_override_colors/font_color = Color(1, 1, 1, 1)
-theme_override_fonts/font = ExtResource("3_6t8i5")
-theme_override_styles/normal = SubResource("StyleBoxFlat_0npn6")
-theme_override_styles/hover = SubResource("StyleBoxFlat_mhv3b")
-text = "ATTACK
-"
-
-[node name="DEFEND" type="Button" parent="ActionPanel/Actions" unique_id=1058415771]
-custom_minimum_size = Vector2(100, 25)
-layout_mode = 2
-mouse_default_cursor_shape = 2
-theme_override_colors/font_color = Color(1, 1, 1, 1)
-theme_override_fonts/font = ExtResource("3_6t8i5")
-theme_override_styles/normal = SubResource("StyleBoxFlat_0npn6")
-theme_override_styles/hover = SubResource("StyleBoxFlat_mhv3b")
-text = "DEFEND
-"
-
-[node name="OBJECT" type="Button" parent="ActionPanel/Actions" unique_id=98874161]
-custom_minimum_size = Vector2(100, 25)
-layout_mode = 2
-mouse_default_cursor_shape = 2
-theme_override_colors/font_color = Color(1, 1, 1, 1)
-theme_override_fonts/font = ExtResource("3_6t8i5")
-theme_override_styles/normal = SubResource("StyleBoxFlat_0npn6")
-theme_override_styles/hover = SubResource("StyleBoxFlat_mhv3b")
-text = "OBJECT
-"
-
-[node name="TextureRect" type="TextureRect" parent="ActionPanel" unique_id=217765240]
-layout_mode = 0
-offset_left = 894.0
-offset_top = 43.0
-offset_right = 1114.0
-offset_bottom = 230.0
-texture = ExtResource("5_0npn6")
 
 [node name="PLAYERPANEL" type="Panel" parent="." unique_id=130364596]
 layout_mode = 1
@@ -182,23 +136,105 @@ size_flags_vertical = 8
 mouse_filter = 2
 theme_override_styles/panel = SubResource("StyleBoxFlat_lcjiy")
 
-[node name="HBoxContainer" type="HBoxContainer" parent="PLAYERPANEL" unique_id=1169172786]
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=1867877193]
+libraries/ = SubResource("AnimationLibrary_4s0ev")
+autoplay = &"ARROWANIMATION"
+
+[node name="PanelDeAcciones" type="Panel" parent="." unique_id=723208224]
+layout_mode = 1
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = 44.0
+offset_top = 18.0
+offset_right = 300.0
+offset_bottom = 593.0
+grow_horizontal = 0
+size_flags_horizontal = 8
+size_flags_vertical = 8
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_ol6im")
+
+[node name="TextureRect" type="TextureRect" parent="PanelDeAcciones" unique_id=465005757]
+layout_mode = 0
+offset_left = 49.0
+offset_top = 74.0
+offset_right = 203.0
+offset_bottom = 219.0
+texture = ExtResource("5_0npn6")
+
+[node name="Acciones" type="VBoxContainer" parent="PanelDeAcciones" unique_id=344917575]
+custom_minimum_size = Vector2(26, 0)
+layout_mode = 0
+offset_left = 256.0
+offset_top = 28.0
+offset_right = 357.0
+offset_bottom = 248.0
+scale = Vector2(0.7, 0.7)
+
+[node name="Escapar" type="Button" parent="PanelDeAcciones/Acciones" unique_id=2139744428]
+custom_minimum_size = Vector2(100, 25)
+layout_mode = 2
+mouse_default_cursor_shape = 2
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_fonts/font = ExtResource("3_6t8i5")
+theme_override_styles/normal = SubResource("StyleBoxFlat_0npn6")
+theme_override_styles/hover = SubResource("StyleBoxFlat_mhv3b")
+icon = ExtResource("5_lrv64")
+icon_alignment = 1
+
+[node name="Atacar" type="Button" parent="PanelDeAcciones/Acciones" unique_id=1001384516]
+custom_minimum_size = Vector2(100, 25)
+layout_mode = 2
+mouse_default_cursor_shape = 2
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_fonts/font = ExtResource("3_6t8i5")
+theme_override_styles/normal = SubResource("StyleBoxFlat_0npn6")
+theme_override_styles/hover = SubResource("StyleBoxFlat_mhv3b")
+text = "
+"
+icon = ExtResource("6_qeyqd")
+
+[node name="Defender" type="Button" parent="PanelDeAcciones/Acciones" unique_id=109201338]
+custom_minimum_size = Vector2(100, 25)
+layout_mode = 2
+mouse_default_cursor_shape = 2
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_fonts/font = ExtResource("3_6t8i5")
+theme_override_styles/normal = SubResource("StyleBoxFlat_0npn6")
+theme_override_styles/hover = SubResource("StyleBoxFlat_mhv3b")
+text = "
+"
+icon = ExtResource("7_k7mbx")
+
+[node name="Inventario" type="Button" parent="PanelDeAcciones/Acciones" unique_id=706782245]
+custom_minimum_size = Vector2(100, 25)
+layout_mode = 2
+mouse_default_cursor_shape = 2
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_fonts/font = ExtResource("3_6t8i5")
+theme_override_styles/normal = SubResource("StyleBoxFlat_0npn6")
+theme_override_styles/hover = SubResource("StyleBoxFlat_mhv3b")
+icon = ExtResource("8_upb72")
+
+[node name="HBoxContainer" type="HBoxContainer" parent="." unique_id=87660875]
 layout_mode = 1
 anchors_preset = -1
-anchor_top = 1.588
-anchor_bottom = 1.588
-offset_left = 20.0
-offset_top = -128.09601
-offset_right = 207.0
-offset_bottom = -109.09601
+anchor_left = -0.64
+anchor_top = 2.248
+anchor_bottom = 2.248
+offset_left = 103.0
+offset_top = 282.0
+offset_right = 290.0
+offset_bottom = 301.0
 mouse_filter = 2
 
-[node name="Label" type="Label" parent="PLAYERPANEL/HBoxContainer" unique_id=475672544]
+[node name="Label" type="Label" parent="HBoxContainer" unique_id=863235495]
 layout_mode = 2
 theme_override_fonts/font = ExtResource("3_6t8i5")
-text = "BEN"
+text = "HP"
 
-[node name="ProgressBar" type="ProgressBar" parent="PLAYERPANEL/HBoxContainer" unique_id=1347943638]
+[node name="ProgressBar" type="ProgressBar" parent="HBoxContainer" unique_id=1257831072]
 custom_minimum_size = Vector2(100, 1)
 layout_mode = 2
 size_flags_vertical = 3
@@ -208,11 +244,7 @@ theme_override_styles/fill = SubResource("StyleBoxFlat_6t8i5")
 value = 100.0
 show_percentage = false
 
-[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=1867877193]
-libraries/ = SubResource("AnimationLibrary_4s0ev")
-autoplay = &"ARROWANIMATION"
-
-[connection signal="pressed" from="ActionPanel/Actions/RUN" to="." method="_on_run_pressed"]
-[connection signal="pressed" from="ActionPanel/Actions/ATTACK" to="." method="_on_attack_pressed"]
-[connection signal="pressed" from="ActionPanel/Actions/DEFEND" to="." method="_on_defend_pressed"]
-[connection signal="pressed" from="ActionPanel/Actions/OBJECT" to="." method="_on_button_objeto_pressed"]
+[connection signal="pressed" from="PanelDeAcciones/Acciones/Escapar" to="." method="_on_escapar_pressed"]
+[connection signal="pressed" from="PanelDeAcciones/Acciones/Atacar" to="." method="_on_atacar_pressed"]
+[connection signal="pressed" from="PanelDeAcciones/Acciones/Defender" to="." method="_on_defender_pressed"]
+[connection signal="pressed" from="PanelDeAcciones/Acciones/Inventario" to="." method="_on_inventario_pressed"]
