@@ -13,30 +13,33 @@ radius = 63.788715
 [node name="Node2D" type="Node2D" unique_id=1489001250]
 position = Vector2(-12, 0)
 
-[node name="Player" parent="." unique_id=1471371449 instance=ExtResource("1_nhkr4")]
+[node name="Ysort" type="Node2D" parent="." unique_id=261549641]
+y_sort_enabled = true
+
+[node name="Player" parent="Ysort" unique_id=1471371449 instance=ExtResource("1_nhkr4")]
 y_sort_enabled = true
 position = Vector2(0, -11)
 
-[node name="Area2D" type="Area2D" parent="." unique_id=863332019]
+[node name="Area2D" type="Area2D" parent="Ysort" unique_id=863332019]
 script = ExtResource("2_7rqgy")
 
-[node name="Sprite2D" type="Sprite2D" parent="Area2D" unique_id=846737004]
+[node name="Sprite2D" type="Sprite2D" parent="Ysort/Area2D" unique_id=846737004]
 position = Vector2(-229.99998, -3.000002)
 scale = Vector2(0.24596775, 0.31225494)
 texture = ExtResource("3_qxria")
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D" unique_id=1231655630]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Ysort/Area2D" unique_id=1231655630]
 position = Vector2(-229, -1)
 shape = SubResource("CircleShape2D_h64my")
 
-[node name="Area2D2" parent="." unique_id=613492118 instance=ExtResource("4_7rqgy")]
+[node name="Area2D2" parent="Ysort" unique_id=613492118 instance=ExtResource("4_7rqgy")]
 position = Vector2(239, -3)
 timeline_name = "BenD1"
 
-[node name="StaticBody2D" parent="." unique_id=883661186 instance=ExtResource("5_qxria")]
+[node name="StaticBody2D" parent="Ysort" unique_id=883661186 instance=ExtResource("5_qxria")]
 position = Vector2(-110, 176)
 
-[node name="EstrellaGuardado" parent="." unique_id=622423778 instance=ExtResource("6_y4jh7")]
+[node name="EstrellaGuardado" parent="Ysort" unique_id=622423778 instance=ExtResource("6_y4jh7")]
 position = Vector2(137, -114)
 
-[connection signal="body_entered" from="Area2D" to="Area2D" method="_on_body_entered"]
+[connection signal="body_entered" from="Ysort/Area2D" to="Ysort/Area2D" method="_on_body_entered"]

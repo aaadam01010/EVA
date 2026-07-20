@@ -1,21 +1,23 @@
 extends Node
 
-# Ruta donde se guardarán los archivos (user:// es la carpeta del usuario)
 const SAVE_PATH = "user://save_slot_"
-const MAX_SLOTS = 3 # Número máximo de partidas guardadas
+const MAX_SLOTS = 10
 
-# Datos que se guardarán
 var datos_guardado: Dictionary = {}
 
-# ==========================================
-# FUNCIÓN PARA GUARDAR
-# ==========================================
-func guardar_partida(slot: int):
-	print("Guardando partida en slot ", slot, "...")
+func guardar_partida(slot: int, nombre_partida: String = ""):
+	print("💾 Guardando partida en slot ", slot, "...")
 	
-	# Recopilar todos los datos actuales del juego
+	if nombre_partida == "":
+		if existe_partida(slot):
+			var datos_existentes = _leer_datos_slot(slot)
+			nombre_partida = datos_existentes.get("nombre_partida", "Partida " + str(slot))
+		else:
+			nombre_partida = "Partida " + str(slot)
+	
 	datos_guardado = {
 		"slot": slot,
+		"nombre_partida": nombre_partida,
 		"nombre_jugador": Global.nombre_jugador,
 		"vida_actual": Global.ben_vida_actual,
 		"vida_maxima": Global.ben_vida_maxima,
@@ -23,96 +25,93 @@ func guardar_partida(slot: int):
 		"posicion_y": _obtener_posicion_jugador().y,
 		"escena_actual": get_tree().current_scene.scene_file_path,
 		"historia_avanzada": Global.historia_avanzada,
-		"inventario": Global.inventario.duplicate() # .duplicate() para copiar el diccionario
+		"inventario": Global.inventario.duplicate(),
+		"fecha_guardado": Time.get_datetime_string_from_system()
 	}
 	
-	# Convertir el diccionario a texto JSON
-	var json_texto = JSON.stringify(datos_guardado, "\t") # "\t" para que se vea bonito
-	
-	# Crear el archivo
+	var json_texto = JSON.stringify(datos_guardado, "\t")
 	var archivo = FileAccess.open(SAVE_PATH + str(slot) + ".json", FileAccess.WRITE)
 	
 	if archivo:
 		archivo.store_string(json_texto)
-		print("✅ Partida guardada correctamente en slot ", slot)
+		print("✅ Partida guardada: ", nombre_partida)
 	else:
 		print("❌ Error al guardar la partida")
 
-# ==========================================
-# FUNCIÓN PARA CARGAR
-# ==========================================
 func cargar_partida(slot: int) -> bool:
 	print("📂 Cargando partida del slot ", slot, "...")
 	
-	var ruta_archivo = SAVE_PATH + str(slot) + ".json"
-	
-	# Verificar si el archivo existe
-	if not FileAccess.file_exists(ruta_archivo):
+	if not existe_partida(slot):
 		print("⚠️ No existe partida guardada en slot ", slot)
 		return false
 	
-	# Leer el archivo
-	var archivo = FileAccess.open(ruta_archivo, FileAccess.READ)
-	var json_texto = archivo.get_as_text()
-	
-	# Convertir el texto JSON a diccionario
-	var json = JSON.new()
-	var error = json.parse(json_texto)
-	
-	if error != OK:
-		print("❌ Error al leer el archivo de guardado")
-		return false
-	
-	datos_guardado = json.data
-	
-	# Aplicar los datos cargados al juego
+	datos_guardado = _leer_datos_slot(slot)
 	_aplicar_datos_guardados()
 	
 	print("✅ Partida cargada correctamente")
 	return true
 
-# ==========================================
-# APLICAR LOS DATOS CARGADOS
-# ==========================================
-func _aplicar_datos_guardados():
-	# Restaurar nombre del jugador
-	Global.nombre_jugador = datos_guardado.get("nombre_jugador", "Ben")
+func _leer_datos_slot(slot: int) -> Dictionary:
+	var ruta_archivo = SAVE_PATH + str(slot) + ".json"
+	if not FileAccess.file_exists(ruta_archivo):
+		return {}
 	
-	# Restaurar vida
+	var archivo = FileAccess.open(ruta_archivo, FileAccess.READ)
+	var json_texto = archivo.get_as_text()
+	
+	var json = JSON.new()
+	var error = json.parse(json_texto)
+	if error != OK:
+		return {}
+	
+	return json.data
+
+func obtener_info_slot(slot: int) -> Dictionary:
+	if not existe_partida(slot):
+		return {"vacio": true}
+	
+	var datos = _leer_datos_slot(slot)
+	return {
+		"vacio": false,
+		"nombre_partida": datos.get("nombre_partida", "Sin nombre"),
+		"nombre_jugador": datos.get("nombre_jugador", "Ben"),
+		"historia_avanzada": datos.get("historia_avanzada", "inicio"),
+		"fecha_guardado": datos.get("fecha_guardado", "Fecha desconocida"),
+		"vida_actual": datos.get("vida_actual", 100),
+		"vida_maxima": datos.get("vida_maxima", 100)
+	}
+
+func _aplicar_datos_guardados():
+	Global.nombre_jugador = datos_guardado.get("nombre_jugador", "Ben")
 	Global.ben_vida_actual = datos_guardado.get("vida_actual", 100)
 	Global.ben_vida_maxima = datos_guardado.get("vida_maxima", 100)
-	
-	# Restaurar historia
 	Global.historia_avanzada = datos_guardado.get("historia_avanzada", "inicio")
-	
-	# Restaurar inventario
 	Global.inventario = datos_guardado.get("inventario", {})
 	
-	# Cambiar a la escena donde estaba el jugador
-	var escena = datos_guardado.get("escena_actual", "res://Scenes/main.tscn")
-	get_tree().change_scene_to_file(escena)
+	Global.posicion_guardada_x = datos_guardado.get("posicion_x", 0.0)
+	Global.posicion_guardada_y = datos_guardado.get("posicion_y", 0.0)
 	
-	# NOTA: La posición del jugador se aplicará en el _ready() de la escena del jugador
-	# (porque necesitamos esperar a que la escena cargue completamente)
+	var escena = datos_guardado.get("escena_actual", "res://Scenes/MainScene.tscn")
+	
+	# Blindaje contra escenas de menú
+	if "Menu" in escena or "Slots" in escena or "MainMenu" in escena:
+		print("⚠️ Guardado en menú detectado. Forzando carga al mapa principal.")
+		escena = "res://Scenes/MainScene.tscn"
+		
+	Global.cargando_partida = true
+	
+	print("🔄 Teletransportando a: ", escena)
+	get_tree().change_scene_to_file(escena)
 
-# ==========================================
-# OBTENER POSICIÓN DEL JUGADOR
-# ==========================================
 func _obtener_posicion_jugador() -> Vector2:
 	var jugador = get_tree().get_first_node_in_group("player")
 	if jugador:
 		return jugador.global_position
 	return Vector2.ZERO
 
-# ==========================================
-# VERIFICAR SI EXISTE UNA PARTIDA
-# ==========================================
 func existe_partida(slot: int) -> bool:
 	return FileAccess.file_exists(SAVE_PATH + str(slot) + ".json")
 
-# ==========================================
-# BORRAR UNA PARTIDA
-# ==========================================
 func borrar_partida(slot: int):
 	var ruta_archivo = SAVE_PATH + str(slot) + ".json"
 	if FileAccess.file_exists(ruta_archivo):

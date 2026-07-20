@@ -1,0 +1,35 @@
+[gd_scene format=3 uid="uid://bjgnspcjc6eca"]
+
+[ext_resource type="Script" uid="uid://dpw0n6g071tyb" path="res://Scripts/cutscene.gd" id="1_c1xi3"]
+[ext_resource type="FontFile" uid="uid://ohdojcol2bai" path="res://Design/determination.ttf" id="2_idm0t"]
+
+[node name="Cutscene" type="CanvasLayer" unique_id=1043044305]
+script = ExtResource("1_c1xi3")
+
+[node name="FondoNegro" type="ColorRect" parent="." unique_id=29655795]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0, 0, 0, 1)
+
+[node name="ImagenCutscene" type="Sprite2D" parent="." unique_id=1546533833]
+offset = Vector2(0, 150)
+
+[node name="CajaTexto" type="Panel" parent="." unique_id=1122352633]
+offset_left = 140.0
+offset_top = 384.0
+offset_right = 1010.0
+offset_bottom = 634.0
+
+[node name="LabelTexto" type="Label" parent="CajaTexto" unique_id=619893423]
+layout_mode = 0
+offset_left = 18.0
+offset_top = 18.0
+offset_right = 857.0
+offset_bottom = 41.0
+theme_override_constants/line_spacing = 20
+theme_override_fonts/font = ExtResource("2_idm0t")
+theme_override_font_sizes/font_size = 28
+autowrap_mode = 2

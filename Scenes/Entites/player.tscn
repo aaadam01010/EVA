@@ -4,8 +4,8 @@
 [ext_resource type="Texture2D" uid="uid://c4kr6tr5tcev3" path="res://Player/Player.png" id="2_btcbx"]
 
 [sub_resource type="CapsuleShape2D" id="CapsuleShape2D_otv2m"]
-radius = 12.0
-height = 24.0
+radius = 9.0
+height = 18.0
 
 [sub_resource type="Animation" id="Animation_00tjw"]
 resource_name = "IdleDown"
@@ -244,13 +244,14 @@ script = ExtResource("1_4ntmi")
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=1908279068]
 texture_filter = 1
-scale = Vector2(2, 2)
+position = Vector2(4, -23)
+scale = Vector2(1.35, 1.35)
 texture = ExtResource("2_btcbx")
 hframes = 60
 frame = 1
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1414248431]
-position = Vector2(0, 11)
+position = Vector2(0, 3)
 rotation = -1.5707964
 shape = SubResource("CapsuleShape2D_otv2m")
 
@@ -264,5 +265,5 @@ parameters/Idle/blend_position = Vector2(0, 0)
 parameters/Run/blend_position = Vector2(0.083137274, -0.77272725)
 
 [node name="Camera2D" type="Camera2D" parent="." unique_id=447169115]
-zoom = Vector2(2, 2)
+zoom = Vector2(1.6, 1.6)
 position_smoothing_enabled = true

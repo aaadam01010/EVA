@@ -20,10 +20,10 @@ color = Color(0, 0, 0, 1)
 
 [node name="Label" type="Label" parent="." unique_id=1582898709]
 layout_mode = 0
-offset_left = 411.0
-offset_top = 283.0
-offset_right = 731.0
-offset_bottom = 369.0
+offset_left = 406.0
+offset_top = 98.0
+offset_right = 726.0
+offset_bottom = 184.0
 theme_override_fonts/font = ExtResource("2_ktc4i")
 theme_override_font_sizes/font_size = 64
 text = "GAME OVER"
@@ -35,16 +35,20 @@ layout_mode = 1
 anchors_preset = -1
 anchor_right = 0.035
 anchor_bottom = 0.062000003
-offset_left = 427.0
-offset_top = 388.0
-offset_right = 679.68
-offset_bottom = 599.824
+offset_left = 420.0
+offset_top = 183.0
+offset_right = 672.68
+offset_bottom = 394.824
 theme_override_constants/separation = 20
 
 [node name="ButtonRetry" type="Button" parent="VBoxContainer" unique_id=958821262]
 layout_mode = 2
+theme_override_fonts/font = ExtResource("2_ktc4i")
+theme_override_font_sizes/font_size = 28
 text = "Retry"
 
 [node name="ButtonMenu" type="Button" parent="VBoxContainer" unique_id=1604091838]
 layout_mode = 2
+theme_override_fonts/font = ExtResource("2_ktc4i")
+theme_override_font_sizes/font_size = 28
 text = "Main Menu"

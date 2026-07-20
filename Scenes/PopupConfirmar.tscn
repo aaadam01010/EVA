@@ -1,0 +1,48 @@
+[gd_scene format=3 uid="uid://v2sxrc3t5sai"]
+
+[ext_resource type="Script" uid="uid://ijuaujoetyuk" path="res://Scripts/popup_confirmar.gd" id="1_luynm"]
+[ext_resource type="FontFile" uid="uid://ohdojcol2bai" path="res://Design/determination.ttf" id="2_5hm7s"]
+
+[node name="PopupConfirmar" type="CanvasLayer" unique_id=4911918]
+script = ExtResource("1_luynm")
+
+[node name="ColorRect" type="ColorRect" parent="." unique_id=1137409343]
+offset_right = 1158.0
+offset_bottom = 653.0
+color = Color(0, 0, 0, 1)
+
+[node name="Panel" type="Panel" parent="." unique_id=1324844377]
+offset_left = 375.0
+offset_top = 382.0
+offset_right = 775.0
+offset_bottom = 582.0
+
+[node name="VBoxContainer" type="VBoxContainer" parent="Panel" unique_id=2050635050]
+layout_mode = 0
+offset_right = 397.0
+offset_bottom = 196.0
+
+[node name="Label" type="Label" parent="Panel/VBoxContainer" unique_id=2034144748]
+layout_mode = 2
+theme_override_fonts/font = ExtResource("2_5hm7s")
+theme_override_font_sizes/font_size = 27
+text = "Overwrite this game?"
+
+[node name="HSeparator" type="HSeparator" parent="Panel/VBoxContainer" unique_id=1549043158]
+layout_mode = 2
+
+[node name="HBoxContainer" type="HBoxContainer" parent="Panel/VBoxContainer" unique_id=1751845178]
+layout_mode = 2
+
+[node name="Yes" type="Button" parent="Panel/VBoxContainer/HBoxContainer" unique_id=905300449]
+layout_mode = 2
+theme_override_fonts/font = ExtResource("2_5hm7s")
+theme_override_font_sizes/font_size = 22
+text = "Yes"
+
+[node name="No" type="Button" parent="Panel/VBoxContainer/HBoxContainer" unique_id=384597429]
+layout_mode = 2
+theme_override_fonts/font = ExtResource("2_5hm7s")
+theme_override_font_sizes/font_size = 22
+text = "No
+"

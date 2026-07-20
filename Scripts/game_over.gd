@@ -17,7 +17,7 @@ func _on_reintentar_pressed():
 	Global.ben_vida_actual = Global.ben_vida_maxima
 	
 	# Recargar la escena de combate actual
-	get_tree().reload_current_scene()
+	get_tree().change_scene_to_file("res://Scenes/SlotsMenu.tscn")
 
 func _on_menu_pressed():
 	print("Volviendo al menú principal...")
@@ -26,4 +26,4 @@ func _on_menu_pressed():
 	Global.ben_vida_actual = Global.ben_vida_maxima
 	
 	# Cambiar a la escena principal (ajusta la ruta si es diferente)
-	get_tree().change_scene_to_file("res://Scenes/MainScene.tscn")
+	get_tree().change_scene_to_file("res://Scenes/MainMenu.tscn")

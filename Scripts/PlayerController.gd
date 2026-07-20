@@ -11,6 +11,21 @@ const FRICTION = 500
 # Variable para activar/desactivar el movimiento desde el NPC
 var puede_moverse: bool = true
 
+func _ready():
+	# ✅ 1. AÑADIR AL GRUPO "player" (CRUCIAL PARA QUE EL GUARDADO LO ENCUENTRE)
+	add_to_group("player")
+	
+	# ✅ 2. POSICIONAR AL CARGAR PARTIDA
+	if Global.cargando_partida:
+		global_position = Vector2(Global.posicion_guardada_x, Global.posicion_guardada_y)
+		Global.cargando_partida = false
+		print("📍 Jugador posicionado en carga: ", global_position)	
+	# Si venimos de cargar una partida, nos movemos a la posición guardada
+	if Global.cargando_partida:
+		global_position = Vector2(Global.posicion_guardada_x, Global.posicion_guardada_y)
+		Global.cargando_partida = false # Reseteamos la bandera
+		print("📍 Jugador posicionado en carga: ", global_position)
+
 func _physics_process(delta):
 	# Si no puede moverse, frena al personaje, pone animación de Idle y sale del proceso
 	if not puede_moverse:

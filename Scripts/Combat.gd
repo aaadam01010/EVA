@@ -6,7 +6,7 @@ var current_turn = TurnState.PLAYER
 
 @onready var sprite_enemigo = $Container/Enemytest
 @onready var barra_vida_enemigo = $ProgressBar
-@onready var barra_vida_ben = $PLAYERPANEL/HBoxContainer/ProgressBar
+@onready var barra_vida_ben = $HBoxContainer/ProgressBar
 
 # --- CORRECCIÓN DE RUTAS (Se unificó todo a "Acciones") ---
 @onready var botones_contenedor = $PanelDeAcciones/Acciones
@@ -82,28 +82,28 @@ func ejecutar_ia_enemigo():
 func aplicar_danio_al_jugador(cantidad: int):
 	var danio_final = cantidad
 	
-	# Mecánica de Defensa: Si Ben se defendió, el daño se reduce a la mitad (mínimo 1)
 	if Global.ben_defendiendo:
 		danio_final = max(1, int(cantidad * 0.5))
-		print("¡Ben se defendió! El daño se reduce a: ", danio_final)
+		print("🛡️ ¡Ben se defendió! El daño se reduce a: ", danio_final)
 		
 	Global.ben_vida_actual -= danio_final
 	if Global.ben_vida_actual < 0:
 		Global.ben_vida_actual = 0
 		
-	print("Ben recibe ", danio_final, " de daño. Vida restante: ", Global.ben_vida_actual)
+	print("💥 Ben recibe ", danio_final, " de daño. Vida restante: ", Global.ben_vida_actual)
 	
-	var tween_ben = create_tween()
-	tween_ben.tween_property(barra_vida_ben, "value", Global.ben_vida_actual, 0.3)
+	# Solo animar la barra de Ben si existe
+	if barra_vida_ben != null:
+		var tween_ben = create_tween()
+		tween_ben.tween_property(barra_vida_ben, "value", Global.ben_vida_actual, 0.3)
 		
 	if Global.ben_vida_actual <= 0:
-		print("=== BEN HA SIDO DERROTADO ===")
+		print("☠️ === BEN HA SIDO DERROTADO ===")
 		game_over()
 	else:
-		# Pausa breve antes de devolver el control al jugador
 		await get_tree().create_timer(1.0).timeout
 		start_player_turn()
-
+	
 func start_player_turn():
 	current_turn = TurnState.PLAYER
 	Global.ben_defendiendo = false # La defensa solo dura un turno
