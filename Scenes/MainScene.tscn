@@ -102,7 +102,12 @@ physics_layer_0/collision_layer = 1
 sources/0 = SubResource("TileSetAtlasSource_0iob3")
 
 [node name="Node2D" type="Node2D" unique_id=1489001250]
+<<<<<<< HEAD
 position = Vector2(1, 27)
+=======
+texture_filter = 1
+position = Vector2(-12, 0)
+>>>>>>> 1e8748e505bb9cd3c2a332c26098a9c1e99b45bc
 
 [node name="Ysort" type="Node2D" parent="." unique_id=261549641]
 y_sort_enabled = true

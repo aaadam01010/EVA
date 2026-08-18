@@ -15,11 +15,12 @@ grow_vertical = 2
 color = Color(0, 0, 0, 1)
 
 [node name="ImagenCutscene" type="Sprite2D" parent="." unique_id=1546533833]
-offset = Vector2(0, 150)
+position = Vector2(324, 220)
+offset = Vector2(100, 0)
 
 [node name="CajaTexto" type="Panel" parent="." unique_id=1122352633]
 offset_left = 140.0
-offset_top = 384.0
+offset_top = 450.0
 offset_right = 1010.0
 offset_bottom = 634.0
 
