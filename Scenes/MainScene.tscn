@@ -1,4 +1,4 @@
-[gd_scene format=3 uid="uid://dvlev4rdreo68"]
+[gd_scene format=4 uid="uid://dvlev4rdreo68"]
 
 [ext_resource type="PackedScene" uid="uid://cvhh1pyphmxxc" path="res://Scenes/Entites/player.tscn" id="1_nhkr4"]
 [ext_resource type="Script" uid="uid://vg0uaplx5ftt" path="res://Scripts/CombatDetection.gd" id="2_7rqgy"]
@@ -6,12 +6,103 @@
 [ext_resource type="PackedScene" uid="uid://snpkwag3eym3" path="res://Scenes/Entites/NPCtest.tscn" id="4_7rqgy"]
 [ext_resource type="PackedScene" uid="uid://dt1nhihfosirw" path="res://Scenes/Entites/static_body.tscn" id="5_qxria"]
 [ext_resource type="PackedScene" uid="uid://3vm6dg56tk8j" path="res://Scenes/Entites/EstrellaGuardado.tscn" id="6_y4jh7"]
+[ext_resource type="Texture2D" uid="uid://be2jahp8me40o" path="res://Design/tiles/0_0.png" id="7_0iob3"]
+[ext_resource type="Texture2D" uid="uid://qbuo18vl7dop" path="res://Design/WallCompleteFinit.png" id="7_q68mp"]
+[ext_resource type="Texture2D" uid="uid://dm0vmm3qcjb5u" path="res://Design/tiles/32_160.png" id="8_f140w"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_h64my"]
 radius = 63.788715
 
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_4b75m"]
+texture = ExtResource("7_0iob3")
+texture_region_size = Vector2i(32, 32)
+0:0/0 = 0
+
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_f140w"]
+texture = ExtResource("7_q68mp")
+texture_region_size = Vector2i(32, 32)
+0:0/0 = 0
+1:0/0 = 0
+2:0/0 = 0
+3:0/0 = 0
+4:0/0 = 0
+5:0/0 = 0
+6:0/0 = 0
+7:0/0 = 0
+0:1/0 = 0
+1:1/0 = 0
+2:1/0 = 0
+3:1/0 = 0
+4:1/0 = 0
+5:1/0 = 0
+6:1/0 = 0
+7:1/0 = 0
+0:2/0 = 0
+1:2/0 = 0
+2:2/0 = 0
+3:2/0 = 0
+4:2/0 = 0
+5:2/0 = 0
+6:2/0 = 0
+7:2/0 = 0
+0:3/0 = 0
+1:3/0 = 0
+2:3/0 = 0
+3:3/0 = 0
+4:3/0 = 0
+5:3/0 = 0
+6:3/0 = 0
+7:3/0 = 0
+0:4/0 = 0
+1:4/0 = 0
+2:4/0 = 0
+3:4/0 = 0
+4:4/0 = 0
+5:4/0 = 0
+6:4/0 = 0
+7:4/0 = 0
+0:5/0 = 0
+1:5/0 = 0
+2:5/0 = 0
+3:5/0 = 0
+4:5/0 = 0
+5:5/0 = 0
+6:5/0 = 0
+7:5/0 = 0
+0:6/0 = 0
+1:6/0 = 0
+2:6/0 = 0
+3:6/0 = 0
+4:6/0 = 0
+5:6/0 = 0
+6:6/0 = 0
+7:6/0 = 0
+0:7/0 = 0
+1:7/0 = 0
+2:7/0 = 0
+3:7/0 = 0
+4:7/0 = 0
+5:7/0 = 0
+6:7/0 = 0
+7:7/0 = 0
+
+[sub_resource type="TileSet" id="TileSet_f140w"]
+tile_size = Vector2i(32, 32)
+sources/2 = SubResource("TileSetAtlasSource_f140w")
+sources/0 = SubResource("TileSetAtlasSource_4b75m")
+
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_0iob3"]
+texture = ExtResource("8_f140w")
+texture_region_size = Vector2i(32, 32)
+0:0/0 = 0
+
+[sub_resource type="TileSet" id="TileSet_0iob3"]
+tile_size = Vector2i(32, 32)
+physics_layer_0/collision_layer = 1
+sources/0 = SubResource("TileSetAtlasSource_0iob3")
+
 [node name="Node2D" type="Node2D" unique_id=1489001250]
-position = Vector2(-12, 0)
+position = Vector2(1, 27)
 
 [node name="Ysort" type="Node2D" parent="." unique_id=261549641]
 y_sort_enabled = true
@@ -24,22 +115,34 @@ position = Vector2(0, -11)
 script = ExtResource("2_7rqgy")
 
 [node name="Sprite2D" type="Sprite2D" parent="Ysort/Area2D" unique_id=846737004]
-position = Vector2(-229.99998, -3.000002)
+position = Vector2(-542.6875, -35.299988)
 scale = Vector2(0.24596775, 0.31225494)
 texture = ExtResource("3_qxria")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Ysort/Area2D" unique_id=1231655630]
-position = Vector2(-229, -1)
+position = Vector2(-541.6875, -33.299988)
 shape = SubResource("CircleShape2D_h64my")
 
 [node name="Area2D2" parent="Ysort" unique_id=613492118 instance=ExtResource("4_7rqgy")]
-position = Vector2(239, -3)
+position = Vector2(670, 18)
 timeline_name = "BenD1"
 
 [node name="StaticBody2D" parent="Ysort" unique_id=883661186 instance=ExtResource("5_qxria")]
-position = Vector2(-110, 176)
+position = Vector2(-108, 437)
 
 [node name="EstrellaGuardado" parent="Ysort" unique_id=622423778 instance=ExtResource("6_y4jh7")]
-position = Vector2(137, -114)
+position = Vector2(-173, -101)
+
+[node name="TileMapLayer" type="TileMapLayer" parent="." unique_id=2122071701]
+show_behind_parent = true
+position = Vector2(27, -42)
+tile_map_data = PackedByteArray("AAD7//3/AgAAAAAAAAD7//7/AgAAAAEAAAD7////AgAAAAIAAAD7/wAAAgAAAAMAAAD7/wEAAgAAAAQAAAD7/wIAAgAAAAUAAAD7/wMAAgAAAAYAAAD8//3/AgABAAAAAAD8//7/AgABAAEAAAD8////AgABAAIAAAD8/wAAAgABAAMAAAD8/wEAAgABAAQAAAD8/wIAAgABAAUAAAD8/wMAAgABAAYAAAD9//3/AgACAAAAAAD9//7/AgACAAEAAAD9////AgACAAIAAAD9/wAAAgACAAMAAAD9/wEAAgACAAQAAAD9/wIAAgACAAUAAAD9/wMAAgACAAYAAAD+//3/AgADAAAAAAD+//7/AgADAAEAAAD+////AgADAAIAAAD+/wAAAgADAAMAAAD+/wEAAgADAAQAAAD+/wIAAgADAAUAAAD+/wMAAgADAAYAAAD///3/AgAEAAAAAAD///7/AgAEAAEAAAD/////AgAEAAIAAAD//wAAAgAEAAMAAAD//wEAAgAEAAQAAAD//wIAAgAEAAUAAAD//wMAAgAEAAYAAAAAAP3/AgAFAAAAAAAAAP7/AgAFAAEAAAAAAP//AgAFAAIAAAAAAAAAAgAFAAMAAAAAAAEAAgAFAAQAAAAAAAIAAgAFAAUAAAAAAAMAAgAFAAYAAAABAP3/AgAGAAAAAAABAP7/AgAGAAEAAAABAP//AgAGAAIAAAABAAAAAgAGAAMAAAABAAEAAgAGAAQAAAABAAIAAgAGAAUAAAABAAMAAgAGAAYAAAACAP3/AgAHAAAAAAACAP7/AgAHAAEAAAACAP//AgAHAAIAAAACAAAAAgAHAAMAAAACAAEAAgAHAAQAAAACAAIAAgAHAAUAAAACAAMAAgAHAAYAAAA=")
+tile_set = SubResource("TileSet_f140w")
+rendering_quadrant_size = 32
+
+[node name="TileMapLayer2" type="TileMapLayer" parent="." unique_id=1275518072]
+show_behind_parent = true
+position = Vector2(0, 1)
+tile_set = SubResource("TileSet_0iob3")
 
 [connection signal="body_entered" from="Ysort/Area2D" to="Ysort/Area2D" method="_on_body_entered"]

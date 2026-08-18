@@ -3,7 +3,7 @@
 [ext_resource type="Texture2D" uid="uid://dk2uqslqe8bht" path="res://Combat/Diseño/BATTLEFIELDTEST.png" id="1_oxp8w"]
 [ext_resource type="Script" uid="uid://d25jp4rvcpxv3" path="res://Scripts/Combat.gd" id="1_pd5xk"]
 [ext_resource type="FontFile" uid="uid://kma8saiwfwm3" path="res://Combat/Fuente/undertale-font-rus-eng.otf/undertale-font-rus-eng.otf" id="3_6t8i5"]
-[ext_resource type="Texture2D" uid="uid://dsawt0n6v38tr" path="res://Combat/Diseño/CHARACTERFACETEST2.0.png" id="5_0npn6"]
+[ext_resource type="Texture2D" uid="uid://ctycud64uyjgs" path="res://Combat/Diseño/BENPORTRAIT.png" id="3_lrv64"]
 [ext_resource type="Texture2D" uid="uid://dvd2uk2d5hbex" path="res://Combat/Diseño/run_spr.png" id="5_lrv64"]
 [ext_resource type="Texture2D" uid="uid://caom0cml8l715" path="res://Combat/Diseño/attack_spr.png" id="6_qeyqd"]
 [ext_resource type="Texture2D" uid="uid://c2ulfnh5ohav0" path="res://Combat/Diseño/defend_spr.png" id="7_k7mbx"]
@@ -157,11 +157,11 @@ theme_override_styles/panel = SubResource("StyleBoxFlat_ol6im")
 
 [node name="TextureRect" type="TextureRect" parent="PanelDeAcciones" unique_id=465005757]
 layout_mode = 0
-offset_left = 49.0
-offset_top = 74.0
-offset_right = 203.0
-offset_bottom = 219.0
-texture = ExtResource("5_0npn6")
+offset_left = 47.0
+offset_top = 73.0
+offset_right = 201.0
+offset_bottom = 218.0
+texture = ExtResource("3_lrv64")
 
 [node name="Acciones" type="VBoxContainer" parent="PanelDeAcciones" unique_id=344917575]
 custom_minimum_size = Vector2(26, 0)
@@ -241,6 +241,7 @@ size_flags_vertical = 3
 theme_override_colors/font_color = Color(0.95, 0.95, 0.95, 1)
 theme_override_styles/background = SubResource("StyleBoxFlat_i431l")
 theme_override_styles/fill = SubResource("StyleBoxFlat_6t8i5")
+value = 100.0
 show_percentage = false
 
 [connection signal="pressed" from="PanelDeAcciones/Acciones/Escapar" to="." method="_on_escapar_pressed"]
