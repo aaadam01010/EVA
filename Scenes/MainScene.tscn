@@ -11,6 +11,7 @@
 radius = 63.788715
 
 [node name="Node2D" type="Node2D" unique_id=1489001250]
+texture_filter = 1
 position = Vector2(-12, 0)
 
 [node name="Ysort" type="Node2D" parent="." unique_id=261549641]

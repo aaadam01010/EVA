@@ -92,35 +92,29 @@ var ya_vio_cutscene: bool = false
 var en_cutscene: bool = false # El interruptor que añadimos antes
 
 func preparar_cutscene_inicial():
-	print("📝 Función preparar_cutscene_inicial ejecutándose...")
 	cutscene_slides = [
 		{
-			"imagen": "", 
-			"texto": "Año 1887. En algún lugar de Europa, un hombre obsesionado con la vida eterna comenzó sus experimentos."
+			"imagen": "res://Design/Cutscenes/New Piskel-1.png.png",
+			"texto": "1887."
 		},
 		{
-			"imagen": "", 
-			"texto": "Se llamaba Antoine. Nadie recuerda su apellido."
+			"imagen": "res://Design/Cutscenes/sc.png",
+			"texto": "A professor tried to bring his daughter back from the dead."
 		},
 		{
-			"imagen": "", 
-			"texto": "Sus diarios hablan de 'la fórmula'. De 'los materiales correctos'. De 'el precio a pagar'."
+			"imagen": "",
+			"texto": "He failed."
 		},
 		{
-			"imagen": "", 
-			"texto": "Nunca se supo si lo logró."
+			"imagen": "",
+			"texto": "What he created instead... should not exist."
 		},
 		{
-			"imagen": "", 
-			"texto": "Pero algo salió del laboratorio aquella noche. Algo que no debió salir."
-		},
-		{
-			"imagen": "", 
+			"imagen": "",
 			"texto": "..."
 		},
 		{
-			"imagen": "", 
-			"texto": "137 años después, tú despiertas en una ciudad que no reconoces."
+			"imagen": "",
+			"texto": "137 years later."
 		}
 	]
-	print("✅ Cutscene preparada con ", cutscene_slides.size(), " slides.")

@@ -42,6 +42,12 @@ func _mostrar_slide(indice: int):
 	if slide.has("imagen") and slide.imagen != "" and ResourceLoader.exists(slide.imagen):
 		imagen.texture = load(slide.imagen)
 		imagen.visible = true
+		
+		# ESCALADO AUTOMÁTICO: Ajusta la imagen para que ocupe bien la pantalla
+		var viewport_size = get_viewport().get_visible_rect().size
+		var image_size = imagen.texture.get_size()
+		var scale_factor = min(viewport_size.x / image_size.x, viewport_size.y / image_size.y) *  0.6
+		imagen.scale = Vector2(scale_factor, scale_factor)
 	else:
 		imagen.visible = false
 		
