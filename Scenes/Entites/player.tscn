@@ -244,8 +244,8 @@ script = ExtResource("1_4ntmi")
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=1908279068]
 texture_filter = 1
-position = Vector2(2, -16)
-scale = Vector2(1.0320312, 1.04625)
+position = Vector2(4.000001, -34)
+scale = Vector2(1.3986328, 1.4515625)
 texture = ExtResource("2_btcbx")
 hframes = 60
 frame = 1

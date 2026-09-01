@@ -1,0 +1,7 @@
+[gd_scene format=3 uid="uid://bphygiwrr4equ"]
+
+[ext_resource type="PackedScene" uid="uid://cvhh1pyphmxxc" path="res://Scenes/Entites/player.tscn" id="1_mwcam"]
+
+[node name="Node2D" type="Node2D" unique_id=1551881308]
+
+[node name="Player" parent="." unique_id=793360948 instance=ExtResource("1_mwcam")]

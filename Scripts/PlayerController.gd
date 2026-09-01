@@ -1,7 +1,7 @@
 extends CharacterBody2D
 
 const ACC = 500
-const MAX_SPEED = 80
+const MAX_SPEED = 100
 const FRICTION = 500
 
 @onready var animationPlayer = $AnimationPlayer

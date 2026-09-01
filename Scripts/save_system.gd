@@ -91,12 +91,14 @@ func _aplicar_datos_guardados():
 	Global.posicion_guardada_x = datos_guardado.get("posicion_x", 0.0)
 	Global.posicion_guardada_y = datos_guardado.get("posicion_y", 0.0)
 	
-	var escena = datos_guardado.get("escena_actual", "res://Scenes/MainScene.tscn")
+	# Cambiado a Ben_Room.tscn como escena predeterminada
+	var escena = datos_guardado.get("escena_actual", "res://Scenes/Ben_Room.tscn")
 	
 	# Blindaje contra escenas de menú
 	if "Menu" in escena or "Slots" in escena or "MainMenu" in escena:
 		print("⚠️ Guardado en menú detectado. Forzando carga al mapa principal.")
-		escena = "res://Scenes/MainScene.tscn"
+		# Cambiado también aquí para reorientar a la nueva escena
+		escena = "res://Scenes/Ben_Room.tscn"
 		
 	Global.cargando_partida = true
 	

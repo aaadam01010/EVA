@@ -1,0 +1,128 @@
+[gd_scene format=4 uid="uid://tct6blurwao7"]
+
+[ext_resource type="Texture2D" uid="uid://4k1tln4om4xw" path="res://Design/WallCompleteFinit - copia.png" id="1_wtcfe"]
+[ext_resource type="PackedScene" uid="uid://cvhh1pyphmxxc" path="res://Scenes/Entites/player.tscn" id="2_0e48y"]
+
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_0e48y"]
+texture = ExtResource("1_wtcfe")
+texture_region_size = Vector2i(64, 64)
+0:0/0 = 0
+0:0/0/physics_layer_0/polygon_0/points = PackedVector2Array(-32, -32, 32, -32, 32, 32, -32, 32)
+1:0/0 = 0
+1:0/0/physics_layer_0/polygon_0/points = PackedVector2Array(-32, -32, 32, -32, 32, 32, -32, 32)
+2:0/0 = 0
+2:0/0/physics_layer_0/polygon_0/points = PackedVector2Array(-32, -32, 32, -32, 32, 32, -32, 32)
+3:0/0 = 0
+3:0/0/physics_layer_0/polygon_0/points = PackedVector2Array(-32, -32, 32, -32, 32, 32, -32, 32)
+4:0/0 = 0
+4:0/0/physics_layer_0/polygon_0/points = PackedVector2Array(-32, -32, 32, -32, 32, 32, -32, 32)
+5:0/0 = 0
+5:0/0/physics_layer_0/polygon_0/points = PackedVector2Array(-32, -32, 32, -32, 32, 32, -32, 32)
+6:0/0 = 0
+6:0/0/physics_layer_0/polygon_0/points = PackedVector2Array(-32, -32, 32, -32, 32, 32, -32, 32)
+7:0/0 = 0
+7:0/0/physics_layer_0/polygon_0/points = PackedVector2Array(-32, -32, 32, -32, 32, 32, -32, 32)
+0:1/0 = 0
+0:1/0/physics_layer_0/polygon_0/points = PackedVector2Array(-32, -32, 32, -32, 32, 32, -32, 32)
+1:1/0 = 0
+1:1/0/physics_layer_0/polygon_0/points = PackedVector2Array(-32, -32, 32, -32, 32, 32, -32, 32)
+2:1/0 = 0
+2:1/0/physics_layer_0/polygon_0/points = PackedVector2Array(-32, -32, 32, -32, 32, 32, -32, 32)
+3:1/0 = 0
+3:1/0/physics_layer_0/polygon_0/points = PackedVector2Array(-32, -32, 32, -32, 32, 32, -32, 32)
+4:1/0 = 0
+4:1/0/physics_layer_0/polygon_0/points = PackedVector2Array(-32, -32, 32, -32, 32, 32, -32, 32)
+5:1/0 = 0
+5:1/0/physics_layer_0/polygon_0/points = PackedVector2Array(-32, -32, 32, -32, 32, 32, -32, 32)
+6:1/0 = 0
+6:1/0/physics_layer_0/polygon_0/points = PackedVector2Array(-32, -32, 32, -32, 32, 32, -32, 32)
+7:1/0 = 0
+7:1/0/physics_layer_0/polygon_0/points = PackedVector2Array(-32, -32, 32, -32, 32, 32, -32, 32)
+0:2/0 = 0
+0:2/0/physics_layer_0/polygon_0/points = PackedVector2Array(-32, 0, -32, -32, 32, -32, 18, 32, -32, 32)
+1:2/0 = 0
+2:2/0 = 0
+3:2/0 = 0
+4:2/0 = 0
+5:2/0 = 0
+6:2/0 = 0
+7:2/0 = 0
+7:2/0/physics_layer_0/polygon_0/points = PackedVector2Array(-24, 4, -32, -32, 32, -32, 32, 32, -19, 32)
+0:3/0 = 0
+0:3/0/physics_layer_0/polygon_0/points = PackedVector2Array(-32, 0, -32, -32, 19, -32, 4, 32, -32, 32)
+1:3/0 = 0
+2:3/0 = 0
+3:3/0 = 0
+4:3/0 = 0
+5:3/0 = 0
+6:3/0 = 0
+7:3/0 = 0
+7:3/0/physics_layer_0/polygon_0/points = PackedVector2Array(-11, -2, -18, -32, 32, -32, 32, 32, -4, 32)
+0:4/0 = 0
+0:4/0/physics_layer_0/polygon_0/points = PackedVector2Array(-32, 9, -32, -32, 7, -32, -9, 32, -32, 32, -32, 32)
+1:4/0 = 0
+2:4/0 = 0
+3:4/0 = 0
+4:4/0 = 0
+5:4/0 = 0
+6:4/0 = 0
+7:4/0 = 0
+7:4/0/physics_layer_0/polygon_0/points = PackedVector2Array(2, -6, -5, -32, 32, -32, 32, 32, 9, 32)
+0:5/0 = 0
+0:5/0/physics_layer_0/polygon_0/points = PackedVector2Array(-32, 0, -32, -32, -8, -32, -25, 32, -32, 32)
+1:5/0 = 0
+2:5/0 = 0
+3:5/0 = 0
+4:5/0 = 0
+5:5/0 = 0
+6:5/0 = 0
+7:5/0 = 0
+7:5/0/physics_layer_0/polygon_0/points = PackedVector2Array(16, -1, 8, -32, 32, -32, 32, 32, 24, 32)
+0:6/0 = 0
+0:6/0/physics_layer_0/polygon_0/points = PackedVector2Array(-32, 0, 32, 0, 32, 32, -32, 32)
+1:6/0 = 0
+1:6/0/physics_layer_0/polygon_0/points = PackedVector2Array(-32, 0, 32, -0.564476, 32, 32, -32, 32)
+2:6/0 = 0
+2:6/0/physics_layer_0/polygon_0/points = PackedVector2Array(-32, 0, 32, -0.564476, 32, 32, -32, 32)
+3:6/0 = 0
+3:6/0/physics_layer_0/polygon_0/points = PackedVector2Array(-32, 0, 32, -0.564476, 32, 32, -32, 32)
+4:6/0 = 0
+4:6/0/physics_layer_0/polygon_0/points = PackedVector2Array(-32, 0, 32, -0.564476, 32, 32, -32, 32)
+5:6/0 = 0
+5:6/0/physics_layer_0/polygon_0/points = PackedVector2Array(-32, 0, 32, -0.564476, 32, 32, -32, 32)
+6:6/0 = 0
+6:6/0/physics_layer_0/polygon_0/points = PackedVector2Array(-32, 0, 32, -0.564476, 32, 32, -32, 32)
+7:6/0 = 0
+7:6/0/physics_layer_0/polygon_0/points = PackedVector2Array(-32, 0, 32, -0.564476, 32, 32, -32, 32)
+0:7/0 = 0
+0:7/0/physics_layer_0/polygon_0/points = PackedVector2Array(-32, -32, 32, -32, 32, 32, -32, 32)
+1:7/0 = 0
+1:7/0/physics_layer_0/polygon_0/points = PackedVector2Array(-32, -32, 32, -32, 32, 32, -32, 32)
+2:7/0 = 0
+2:7/0/physics_layer_0/polygon_0/points = PackedVector2Array(-32, -32, 32, -32, 32, 32, -32, 32)
+3:7/0 = 0
+3:7/0/physics_layer_0/polygon_0/points = PackedVector2Array(-32, -32, 32, -32, 32, 32, -32, 32)
+4:7/0 = 0
+4:7/0/physics_layer_0/polygon_0/points = PackedVector2Array(-32, -32, 32, -32, 32, 32, -32, 32)
+5:7/0 = 0
+5:7/0/physics_layer_0/polygon_0/points = PackedVector2Array(-32, -32, 32, -32, 32, 32, -32, 32)
+6:7/0 = 0
+6:7/0/physics_layer_0/polygon_0/points = PackedVector2Array(-32, -32, 32, -32, 32, 32, -32, 32)
+7:7/0 = 0
+7:7/0/physics_layer_0/polygon_0/points = PackedVector2Array(-32, -32, 32, -32, 32, 32, -32, 32)
+
+[sub_resource type="TileSet" id="TileSet_epypp"]
+tile_size = Vector2i(64, 64)
+physics_layer_0/collision_layer = 1
+sources/3 = SubResource("TileSetAtlasSource_0e48y")
+
+[node name="Node2D" type="Node2D" unique_id=1241113954]
+position = Vector2(-1, -1)
+
+[node name="TileMapLayer" type="TileMapLayer" parent="." unique_id=90190608]
+tile_map_data = PackedByteArray("AAD4//v/AwAAAAcAAAD4//z/AwAAAAcAAAD4//3/AwAAAAcAAAD4//7/AwAAAAcAAAD4////AwAAAAcAAAD4/wAAAwAAAAcAAAD4/wEAAwAAAAcAAAD4/wIAAwAAAAcAAAD4/wMAAwAAAAcAAAD4/wQAAwAAAAcAAAD4/wUAAwAAAAcAAAD5//v/AwAAAAcAAAD5//z/AwAFAAcAAAD5//3/AwAFAAcAAAD5//7/AwAFAAcAAAD5////AwAFAAcAAAD5/wAAAwAFAAcAAAD5/wEAAwAFAAcAAAD5/wIAAwAFAAcAAAD5/wMAAwAFAAcAAAD5/wQAAwAFAAcAAAD5/wUAAwAFAAcAAAD6//v/AwAAAAcAAAD6//z/AwAFAAcAAAD6//3/AwAFAAcAAAD6//7/AwAFAAcAAAD6////AwAFAAcAAAD6/wAAAwAFAAcAAAD6/wEAAwAFAAcAAAD6/wIAAwAFAAcAAAD6/wMAAwAFAAcAAAD6/wQAAwAFAAcAAAD6/wUAAwAFAAcAAAD7//v/AwAAAAcAAAD7//z/AwAFAAcAAAD7//3/AwAFAAcAAAD7//7/AwAFAAcAAAD7////AwAFAAcAAAD7/wAAAwAFAAcAAAD7/wEAAwAFAAcAAAD7/wIAAwAFAAcAAAD7/wMAAwAFAAcAAAD7/wQAAwAFAAcAAAD7/wUAAwAFAAcAAAD8//v/AwAAAAcAAAD8//z/AwAFAAcAAAD8//3/AwAAAAAAAAD8//7/AwAAAAEAAAD8////AwAAAAIAAAD8/wAAAwAAAAMAAAD8/wEAAwAAAAQAAAD8/wIAAwAAAAUAAAD8/wMAAwAAAAYAAAD8/wQAAwAAAAcAAAD8/wUAAwAFAAcAAAD9//v/AwAAAAcAAAD9//z/AwAFAAcAAAD9//3/AwABAAAAAAD9//7/AwABAAEAAAD9////AwABAAIAAAD9/wAAAwABAAMAAAD9/wEAAwABAAQAAAD9/wIAAwABAAUAAAD9/wMAAwABAAYAAAD9/wQAAwABAAcAAAD9/wUAAwAFAAcAAAD+//v/AwAAAAcAAAD+//z/AwAFAAcAAAD+//3/AwACAAAAAAD+//7/AwACAAEAAAD+////AwACAAIAAAD+/wAAAwACAAMAAAD+/wEAAwACAAQAAAD+/wIAAwACAAUAAAD+/wMAAwACAAYAAAD+/wQAAwACAAcAAAD+/wUAAwAFAAcAAAD///v/AwAAAAcAAAD///z/AwAFAAcAAAD///3/AwADAAAAAAD///7/AwADAAEAAAD/////AwADAAIAAAD//wAAAwADAAMAAAD//wEAAwADAAQAAAD//wIAAwADAAUAAAD//wMAAwADAAYAAAD//wQAAwADAAcAAAD//wUAAwAFAAcAAAAAAPv/AwAAAAcAAAAAAPz/AwAFAAcAAAAAAP3/AwAEAAAAAAAAAP7/AwAEAAEAAAAAAP//AwAEAAIAAAAAAAAAAwAEAAMAAAAAAAEAAwAEAAQAAAAAAAIAAwAEAAUAAAAAAAMAAwAEAAYAAAAAAAQAAwAEAAcAAAAAAAUAAwAFAAcAAAABAPv/AwAAAAcAAAABAPz/AwAFAAcAAAABAP3/AwAFAAAAAAABAP7/AwAFAAEAAAABAP//AwAFAAIAAAABAAAAAwAFAAMAAAABAAEAAwAFAAQAAAABAAIAAwAFAAUAAAABAAMAAwAFAAYAAAABAAQAAwAFAAcAAAABAAUAAwAFAAcAAAACAPv/AwAAAAcAAAACAPz/AwAFAAcAAAACAP3/AwAGAAAAAAACAP7/AwAGAAEAAAACAP//AwAGAAIAAAACAAAAAwAGAAMAAAACAAEAAwAGAAQAAAACAAIAAwAGAAUAAAACAAMAAwAGAAYAAAACAAQAAwAGAAcAAAACAAUAAwAFAAcAAAADAPv/AwAAAAcAAAADAPz/AwAFAAcAAAADAP3/AwAHAAAAAAADAP7/AwAHAAEAAAADAP//AwAHAAIAAAADAAAAAwAHAAMAAAADAAEAAwAHAAQAAAADAAIAAwAHAAUAAAADAAMAAwAHAAYAAAADAAQAAwAHAAcAAAADAAUAAwAFAAcAAAAEAPv/AwAAAAcAAAAEAPz/AwAFAAcAAAAEAP3/AwAFAAcAAAAEAP7/AwAFAAcAAAAEAP//AwAFAAcAAAAEAAAAAwAFAAcAAAAEAAEAAwAFAAcAAAAEAAIAAwAFAAcAAAAEAAMAAwAFAAcAAAAEAAQAAwAFAAcAAAAEAAUAAwAFAAcAAAAFAPv/AwAAAAcAAAAFAPz/AwAFAAcAAAAFAP3/AwAFAAcAAAAFAP7/AwAFAAcAAAAFAP//AwAFAAcAAAAFAAAAAwAFAAcAAAAFAAEAAwAFAAcAAAAFAAIAAwAFAAcAAAAFAAMAAwAFAAcAAAAFAAQAAwAFAAcAAAAFAAUAAwAFAAcAAAAGAPv/AwAAAAcAAAAGAPz/AwAFAAcAAAAGAP3/AwAFAAcAAAAGAP7/AwAFAAcAAAAGAP//AwAFAAcAAAAGAAAAAwAFAAcAAAAGAAEAAwAFAAcAAAAGAAIAAwAFAAcAAAAGAAMAAwAFAAcAAAAGAAQAAwAFAAcAAAAGAAUAAwAFAAcAAAAHAPv/AwAAAAcAAAAHAPz/AwAAAAcAAAAHAP3/AwAAAAcAAAAHAP7/AwAAAAcAAAAHAP//AwAAAAcAAAAHAAAAAwAAAAcAAAAHAAEAAwAAAAcAAAAHAAIAAwAAAAcAAAAHAAMAAwAAAAcAAAAHAAQAAwAAAAcAAAAHAAUAAwAAAAcAAAAIAPv/AwAAAAcAAAAIAPz/AwAAAAcAAAAIAP3/AwAAAAcAAAAIAP7/AwAAAAcAAAAIAP//AwAAAAcAAAAIAAAAAwAAAAcAAAAIAAEAAwAAAAcAAAAIAAIAAwAAAAcAAAAIAAMAAwAAAAcAAAAIAAQAAwAAAAcAAAAIAAUAAwAAAAcAAAA=")
+tile_set = SubResource("TileSet_epypp")
+rendering_quadrant_size = 64
+
+[node name="Player" parent="." unique_id=793360948 instance=ExtResource("2_0e48y")]
+position = Vector2(-7, 41)
