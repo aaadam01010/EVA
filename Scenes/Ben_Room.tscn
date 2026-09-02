@@ -8,6 +8,7 @@
 [ext_resource type="Texture2D" uid="uid://ch8lc0iu4mm8t" path="res://Design/BED.png" id="5_o1qjk"]
 [ext_resource type="Texture2D" uid="uid://on0hmprwcmvq" path="res://Design/DOOR.png" id="6_o1qjk"]
 [ext_resource type="Script" uid="uid://cym344nckfgtn" path="res://Scripts/Door.gd" id="8_35f1b"]
+[ext_resource type="PackedScene" uid="uid://cw8a2to7xuc5c" path="res://Scenes/Entites/BenMother.tscn" id="9_jfq7i"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_7lt54"]
 texture = ExtResource("1_n82sk")
@@ -1017,7 +1018,13 @@ b = Vector2(12, 64)
 
 [node name="Node2D" type="Node2D" unique_id=1182146482]
 
-[node name="Player" parent="." unique_id=793360948 instance=ExtResource("2_y6x15")]
+[node name="Node" type="Node2D" parent="." unique_id=1317835262]
+y_sort_enabled = true
+
+[node name="Mother" parent="Node" unique_id=1802042386 instance=ExtResource("9_jfq7i")]
+position = Vector2(-548, 37)
+
+[node name="Player" parent="Node" unique_id=793360948 instance=ExtResource("2_y6x15")]
 position = Vector2(-375, 33)
 
 [node name="BACKGROUND" type="TileMapLayer" parent="." unique_id=515962017]

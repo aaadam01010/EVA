@@ -240,6 +240,8 @@ transitions = ["Start", "Idle", SubResource("AnimationNodeStateMachineTransition
 graph_offset = Vector2(-76, -39)
 
 [node name="Player" type="CharacterBody2D" unique_id=793360948]
+collision_layer = 2
+collision_mask = 2
 script = ExtResource("1_4ntmi")
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=1908279068]
