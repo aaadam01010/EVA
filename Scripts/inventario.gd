@@ -3,6 +3,7 @@ extends CanvasLayer
 var esta_abierto = false
 
 @onready var label_hp = $ColorRect/Panel/VBoxContainer/Label
+@onready var label_xp = $ColorRect/Panel/VBoxContainer/LabelXP # ⬅️ AÑADIDO: Referencia al nuevo Label
 @onready var lista_objetos = $ColorRect/Panel/VBoxContainer/ItemList
 
 func _ready():
@@ -13,13 +14,10 @@ func _ready():
 	lista_objetos.custom_minimum_size = Vector2(300, 150)
 
 func _input(event):
-	# 🛡️ REGLA DE ORO: Si un campo de texto (LineEdit) tiene el foco, 
-	# el inventario NO intercepta NINGUNA tecla. Así la "e" llega al campo.
 	var foco = get_viewport().gui_get_focus_owner()
 	if foco is LineEdit or foco is TextEdit:
 		return
 	
-	# Bloqueo por cutscene o popup
 	if Global.en_cutscene or Global.ui_bloquea_controles:
 		return
 	
@@ -47,7 +45,12 @@ func toggle_inventario():
 			combate.jugador_uso_objeto()
 
 func actualizar_ui():
-	label_hp.text = "BEN   LV 1   HP " + str(Global.ben_vida_actual) + " / " + str(Global.ben_vida_maxima)
+	# ⬅️ MODIFICADO: Ahora muestra el nivel real en lugar de "LV 1"
+	label_hp.text = "BEN   LV " + str(Global.nivel_actual) + "   HP " + str(Global.ben_vida_actual) + " / " + str(Global.ben_vida_maxima)
+	
+	# ⬅️ AÑADIDO: Muestra la experiencia actual
+	label_xp.text = "XP: " + str(Global.xp_actual) + " / " + str(Global.xp_para_siguiente_nivel)
+	
 	lista_objetos.clear()
 	
 	var hay_objetos = false
