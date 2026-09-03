@@ -121,7 +121,7 @@ sources/3 = SubResource("TileSetAtlasSource_hwudu")
 
 [node name="Player" parent="." unique_id=793360948 instance=ExtResource("1_mwcam")]
 top_level = true
-position = Vector2(-31, -8)
+position = Vector2(-37, -85)
 
 [node name="BACKGROUND" type="TileMapLayer" parent="." unique_id=368612853]
 show_behind_parent = true
