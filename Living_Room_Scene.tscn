@@ -1,0 +1,11 @@
+[gd_scene format=3 uid="uid://bjp6uw7u3wy0i"]
+
+[ext_resource type="PackedScene" uid="uid://cvhh1pyphmxxc" path="res://Scenes/Entites/player.tscn" id="1_1pn4t"]
+[ext_resource type="PackedScene" uid="uid://b3ntfbdbumyqd" path="res://ben_mother.tscn" id="2_ludwa"]
+
+[node name="Node2D" type="Node2D" unique_id=1287521998]
+
+[node name="Player" parent="." unique_id=793360948 instance=ExtResource("1_1pn4t")]
+
+[node name="StaticBody2D" parent="." unique_id=690908663 instance=ExtResource("2_ludwa")]
+position = Vector2(235, -92)
