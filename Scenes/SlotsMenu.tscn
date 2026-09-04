@@ -16,20 +16,20 @@ color = Color(0, 0, 0, 1)
 
 [node name="Label" type="Label" parent="." unique_id=652960364]
 layout_mode = 0
-offset_left = 783.0
-offset_top = 120.0
-offset_right = 1110.0
-offset_bottom = 195.0
+offset_left = 77.0
+offset_top = 33.0
+offset_right = 404.0
+offset_bottom = 108.0
 theme_override_fonts/font = ExtResource("1_mc7uh")
 theme_override_font_sizes/font_size = 56
 text = "Load a game"
 
 [node name="ScrollContainer" type="ScrollContainer" parent="." unique_id=1967733844]
 layout_mode = 0
-offset_left = 684.0
-offset_top = 204.0
-offset_right = 1103.0
-offset_bottom = 598.0
+offset_left = 263.0
+offset_top = 123.0
+offset_right = 1084.0
+offset_bottom = 517.0
 
 [node name="ScrollContainer" type="VBoxContainer" parent="ScrollContainer" unique_id=1897769999]
 layout_mode = 2

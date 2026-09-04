@@ -1058,6 +1058,6 @@ position = Vector2(-171, 154)
 shape = SubResource("SegmentShape2D_jfq7i")
 
 [node name="Player" parent="." unique_id=793360948 instance=ExtResource("2_y6x15")]
-position = Vector2(-387, 35)
+position = Vector2(-290, -18)
 
 [connection signal="body_entered" from="Area2D" to="Area2D" method="_on_body_entered"]
