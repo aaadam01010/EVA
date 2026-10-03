@@ -4,8 +4,8 @@
 [ext_resource type="Texture2D" uid="uid://c4kr6tr5tcev3" path="res://Player/Player.png" id="2_btcbx"]
 
 [sub_resource type="CapsuleShape2D" id="CapsuleShape2D_otv2m"]
-radius = 9.0
-height = 18.0
+radius = 7.0
+height = 14.0
 
 [sub_resource type="Animation" id="Animation_00tjw"]
 resource_name = "IdleDown"
@@ -244,8 +244,8 @@ script = ExtResource("1_4ntmi")
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=1908279068]
 texture_filter = 1
-position = Vector2(4.000001, -34)
-scale = Vector2(1.3986328, 1.4515625)
+position = Vector2(2, -20)
+scale = Vector2(1.15, 1.15)
 texture = ExtResource("2_btcbx")
 hframes = 60
 frame = 1

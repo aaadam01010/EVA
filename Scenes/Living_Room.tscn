@@ -832,6 +832,18 @@ texture = ExtResource("4_hwudu")
 [sub_resource type="TileSet" id="TileSet_v8jj8"]
 sources/0 = SubResource("TileSetAtlasSource_57ejj")
 
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_hwudu"]
+size = Vector2(509, 135)
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_57ejj"]
+radius = 26.076809
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_v8jj8"]
+radius = 26.076809
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_mh0j6"]
+size = Vector2(59, 85)
+
 [node name="Node2D" type="Node2D" unique_id=1551881308]
 
 [node name="BACKGROUND" type="TileMapLayer" parent="." unique_id=368612853]
@@ -856,3 +868,21 @@ tile_map_data = PackedByteArray("AAD///T/AAAfAAcAAAD///X/AAAfAAgAAAAAAPT/AAAeAAc
 tile_set = SubResource("TileSet_v8jj8")
 
 [node name="TileMapLayer2" type="TileMapLayer" parent="." unique_id=641856474]
+
+[node name="StaticBody2D" type="StaticBody2D" parent="." unique_id=1050936008]
+
+[node name="CollisionPolygon2D" type="CollisionShape2D" parent="StaticBody2D" unique_id=422343106]
+position = Vector2(-65.5, -300.5)
+shape = SubResource("RectangleShape2D_hwudu")
+
+[node name="CollisionPolygon2D2" type="CollisionShape2D" parent="StaticBody2D" unique_id=446810676]
+position = Vector2(512, -508)
+shape = SubResource("CircleShape2D_57ejj")
+
+[node name="CollisionPolygon2D3" type="CollisionShape2D" parent="StaticBody2D" unique_id=374311367]
+position = Vector2(1120, -249)
+shape = SubResource("CircleShape2D_v8jj8")
+
+[node name="CollisionPolygon2D4" type="CollisionShape2D" parent="StaticBody2D" unique_id=1273278700]
+position = Vector2(640.5, -537.5)
+shape = SubResource("RectangleShape2D_mh0j6")
