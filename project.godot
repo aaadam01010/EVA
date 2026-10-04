@@ -25,16 +25,22 @@ SaveSystem="*uid://wd5y576obyeu"
 
 directories/dch_directory={
 "Ben": "res://Design/Ben.dch",
+"Dad": "res://Dad.dch",
 "Diseño/character": "res://Combat/Diseño/character.dch",
 "Lamin": "res://Lamin.dch",
-"character": "res://BattleTest/Diseño/character.dch"
+"Mom": "res://Mom.dch",
+"character": "res://BattleTest/Diseño/character.dch",
+"vill": "res://vill.dch"
 }
 directories/dtl_directory={
+"Bedroom_Return": "res://Bedroom_Return.dtl",
 "BenD1": "res://Design/BenD1.dtl",
 "Ben_Defiende": "res://Ben_Defiende.dtl",
+"Breakfast": "res://Breakfast.dtl",
 "Diseño/timeline": "res://Combat/Diseño/timeline.dtl",
 "Huida_Fallida": "res://Huida_Fallida.dtl",
 "Inicio_Batalla_Amalgama": "res://Inicio_Batalla_Amalgama.dtl",
+"Leaving_House": "res://Leaving_House.dtl",
 "timeline": "res://BattleTest/Diseño/timeline.dtl",
 "timeline_inicio": "res://timeline_inicio.dtl"
 }

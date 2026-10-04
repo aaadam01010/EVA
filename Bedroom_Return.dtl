@@ -1,0 +1,7 @@
+Blue shorts, and a white top. So simple yet so endearing.
+The bedside table... the medications!
+- Should I take the pills?
+	set {Global.vill_took_pills} = false
+	No. I don't need them. I'm fine.
+Today was Monday. And on the calendar... Sunday was circled in bright red.
+Sunday will be Vill’s birthday!

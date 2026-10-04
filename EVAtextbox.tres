@@ -33,6 +33,8 @@ script = ExtResource("2_tkobo")
 scene = ExtResource("6_of33y")
 overrides = {
 "box_panel": "\"res://Design/BOX.tres\"",
+"name_label_box_modulate": "Color(1, 1, 1, 1)",
+"name_label_custom_font_size": "18.0",
 "normal_font": "\"res://Design/determination.ttf\"",
 "text_size": "30.0"
 }
@@ -44,6 +46,9 @@ scene = ExtResource("7_np6gn")
 [sub_resource type="Resource" id="Resource_lbhop"]
 script = ExtResource("2_tkobo")
 scene = ExtResource("8_wcnua")
+overrides = {
+"font_size_custom": "24.0"
+}
 
 [sub_resource type="Resource" id="Resource_t02wk"]
 script = ExtResource("2_tkobo")
@@ -52,6 +57,9 @@ scene = ExtResource("9_x8pxy")
 [sub_resource type="Resource" id="Resource_prvg8"]
 script = ExtResource("2_tkobo")
 scene = ExtResource("10_hymrf")
+overrides = {
+"font_custom_size": "24.0"
+}
 
 [resource]
 script = ExtResource("11_kg6hk")

@@ -3,6 +3,7 @@
 [ext_resource type="PackedScene" uid="uid://cvhh1pyphmxxc" path="res://Scenes/Entites/player.tscn" id="1_mwcam"]
 [ext_resource type="PackedScene" uid="uid://cw8a2to7xuc5c" path="res://Scenes/Entites/BenMother.tscn" id="3_hwudu"]
 [ext_resource type="Texture2D" uid="uid://4k1tln4om4xw" path="res://Design/WallCompleteFinit - copia.png" id="3_qw0cy"]
+[ext_resource type="Script" uid="uid://dw0rl4fp43cv" path="res://Scripts/dialog_trigger.gd" id="4_57ejj"]
 [ext_resource type="Texture2D" uid="uid://dhswylvgxkfmw" path="res://Diamante en polvo/house_inside.png" id="4_hwudu"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_hwudu"]
@@ -117,6 +118,9 @@ texture_region_size = Vector2i(64, 64)
 tile_size = Vector2i(64, 64)
 physics_layer_0/collision_layer = 1
 sources/3 = SubResource("TileSetAtlasSource_hwudu")
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_mh0j6"]
+radius = 152.53197
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_57ejj"]
 texture = ExtResource("4_hwudu")
@@ -860,7 +864,18 @@ top_level = true
 position = Vector2(-566, -136)
 
 [node name="Mother" parent="Node2D" unique_id=1802042386 instance=ExtResource("3_hwudu")]
-position = Vector2(209, -73)
+position = Vector2(494, -283)
+
+[node name="CamFocus_Mother" type="Node2D" parent="Node2D/Mother" unique_id=1062929211]
+position = Vector2(0, -6)
+
+[node name="Area2D" type="Area2D" parent="Node2D/Mother" unique_id=291803259]
+script = ExtResource("4_57ejj")
+timeline_name = "Breakfast"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Node2D/Mother/Area2D" unique_id=1394778282]
+position = Vector2(-144, 32)
+shape = SubResource("CircleShape2D_mh0j6")
 
 [node name="TileMapLayer" type="TileMapLayer" parent="." unique_id=131607926]
 scale = Vector2(2, 2)

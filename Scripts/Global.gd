@@ -1,5 +1,6 @@
 extends Node
 
+var vill_took_pills: bool = false
 # ==========================================
 # 📈 SISTEMA DE NIVELES Y EXPERIENCIA
 # ==========================================
