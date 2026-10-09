@@ -1,71 +1,52 @@
 extends Node
 
-var vill_took_pills: bool = false
+# ==========================================
+# 🎭 VARIABLES PRINCIPALES DE LA HISTORIA (VILL)
+# ==========================================
+var vill_took_pills: bool = false # Decisión crítica del Día 1
+
+# ==========================================
+# 🧑 VARIABLES DE ESTADO DEL JUGADOR (VILL)
+# ==========================================
+# Nota: Se mantiene el prefijo "ben_" para no romper tus scripts de combate/UI existentes.
+var ben_vida_maxima: int = 100
+var ben_vida_actual: int = 100
+var ben_ataque_base: int = 25
+var ben_defensa_base: int = 5
+var ben_defendiendo: bool = false
+
 # ==========================================
 # 📈 SISTEMA DE NIVELES Y EXPERIENCIA
 # ==========================================
 var xp_actual: int = 0
-var xp_para_siguiente_nivel: int = 50  # Necesitas 50 XP para subir
+var xp_para_siguiente_nivel: int = 50
 var nivel_actual: int = 1
 
-# ==========================================
-# 🛡️ CONTROL DE INTERFAZ (Para evitar que la E abra cosas al escribir)
-# ==========================================
-var ui_bloquea_controles: bool = false 
-
-# ==========================================
-# 💾 VARIABLES AUXILIARES DE CARGA (Para guardar posición)
-# ==========================================
-var cargando_partida: bool = false
-var posicion_guardada_x: float = 0.0
-var posicion_guardada_y: float = 0.0
-
-# ==========================================
-# 🎮 CONTROL DEL MENÚ
-# ==========================================
-var modo_menu: String = "cargar" # "cargar" o "nueva"
-var slot_actual: int = 1 # Slot donde se está jugando actualmente
-
-# ==========================================
-# 👤 DATOS DEL JUGADOR (para guardado)
-# ==========================================
-var nombre_jugador: String = "Ben"
-var historia_avanzada: String = "inicio" 
-
-# ==========================================
-# 🐉 VARIABLES DE ESTADO DEL ENEMIGO
-# ==========================================
-var enemigo_vida_maxima: int = 100
-var enemigo_vida_actual: int = 100
-var enemigo_nombre: String = ""
-var enemigo_sprite_ruta: String = ""
-var enemigo_ataque_base: int = 20  
-
-# ==========================================
-# 🧑 VARIABLES DE ESTADO DE BEN (JUGADOR)
-# ==========================================
-var ben_vida_maxima: int = 100
-var ben_vida_actual: int = 100
-var ben_ataque_base: int = 25
-var ben_defensa_base: int = 5      # <-- AÑADIDO: Ahora existe la defensa
-var ben_defendiendo: bool = false  
-
-# ==========================================
-# 🗺️ CONTROL DE ESCENAS
-# ==========================================
-var escena_anterior: String = ""
-
-func iniciar_batalla(nombre: String, vida: int, sprite: String, escena_actual: String):
-	enemigo_nombre = nombre
-	enemigo_vida_maxima = vida
-	enemigo_vida_actual = vida
-	enemigo_sprite_ruta = sprite
-	escena_anterior = escena_actual
-	ben_defendiendo = false 
-	get_tree().call_deferred("change_scene_to_file", "res://Scenes/battle.tscn")
+func añadir_xp(cantidad: int):
+	xp_actual += cantidad
+	print("✅ +" + str(cantidad) + " XP | Total: " + str(xp_actual) + "/" + str(xp_para_siguiente_nivel))
 	
+	while xp_actual >= xp_para_siguiente_nivel:
+		subir_de_nivel()
+
+func subir_de_nivel():
+	xp_actual -= xp_para_siguiente_nivel
+	nivel_actual += 1
+	
+	ben_vida_maxima += 20
+	ben_vida_actual = ben_vida_maxima
+	ben_ataque_base += 5
+	ben_defensa_base += 2
+	
+	xp_para_siguiente_nivel = int(xp_para_siguiente_nivel * 1.5)
+	
+	print("🎉 ¡NIVEL " + str(nivel_actual) + "!")
+	print("   Vida: " + str(ben_vida_actual) + "/" + str(ben_vida_maxima))
+	print("   Ataque: " + str(ben_ataque_base))
+	print("   Defensa: " + str(ben_defensa_base))
+
 # ==========================================
-# 🎒 SISTEMA DE INVENTARIO SIMPLE
+# 🎒 SISTEMA DE INVENTARIO
 # ==========================================
 var inventario: Dictionary = {
 	"Refresco": 2,
@@ -92,67 +73,92 @@ func usar_objeto(nombre: String) -> bool:
 			
 		return true
 	return false
-	
-# ==========================================
-# 🎬 DATOS DE LA CUTSCENE INICIAL
-# ==========================================
-var cutscene_slides: Array = []
-var ya_vio_cutscene: bool = false
-var en_cutscene: bool = false 
-
-func preparar_cutscene_inicial():
-	cutscene_slides = [
-		{
-			"imagen": "res://Design/Cutscenes/New Piskel-1.png", # <-- CORREGIDO: Quitado el .png duplicado
-			"texto": "1887."
-		},
-		{
-			"imagen": "res://Design/Cutscenes/sc.png",
-			"texto": "A professor tried to bring his daughter back from the dead."
-		},
-		{
-			"imagen": "",
-			"texto": "He failed."
-		},
-		{
-			"imagen": "",
-			"texto": "What he created instead... should not exist."
-		},
-		{
-			"imagen": "",
-			"texto": "..."
-		},
-		{
-			"imagen": "",
-			"texto": "137 years later."
-		}
-	]
 
 # ==========================================
-# 📈 FUNCIONES DE EXPERIENCIA Y NIVEL
+# 🐉 VARIABLES DE ESTADO DEL ENEMIGO Y COMBATE
 # ==========================================
-func añadir_xp(cantidad: int):
-	xp_actual += cantidad
-	print("✅ +" + str(cantidad) + " XP | Total: " + str(xp_actual) + "/" + str(xp_para_siguiente_nivel))
-	
-	# Comprobar si sube de nivel
-	while xp_actual >= xp_para_siguiente_nivel:
-		subir_de_nivel()
+var enemigo_vida_maxima: int = 100
+var enemigo_vida_actual: int = 100
+var enemigo_nombre: String = ""
+var enemigo_sprite_ruta: String = ""
+var enemigo_ataque_base: int = 20
+var escena_anterior: String = ""
 
-func subir_de_nivel():
-	xp_actual -= xp_para_siguiente_nivel  # Restar la XP usada
-	nivel_actual += 1
+func iniciar_batalla(nombre: String, vida: int, sprite: String, escena_actual: String):
+	enemigo_nombre = nombre
+	enemigo_vida_maxima = vida
+	enemigo_vida_actual = vida
+	enemigo_sprite_ruta = sprite
+	escena_anterior = escena_actual
+	ben_defendiendo = false 
+	get_tree().call_deferred("change_scene_to_file", "res://Scenes/battle.tscn")
+
+# ==========================================
+# 🛡️ CONTROL DE INTERFAZ Y MENÚ
+# ==========================================
+var ui_bloquea_controles: bool = false
+var modo_menu: String = "cargar" # "cargar" o "nueva"
+var slot_actual: int = 1
+var nombre_jugador: String = "Vill" # Actualizado a Vill
+var historia_avanzada: String = "inicio"
+
+# ==========================================
+# 💾 SISTEMA DE GUARDADO JSON (MODERNO)
+# ==========================================
+const SAVE_PATH = "user://vill_savegame.json"
+
+func save_game():
+	var save_data = {
+		"vill_took_pills": vill_took_pills,
+		"current_scene": get_tree().current_scene.scene_file_path,
+		"player_pos_x": get_tree().get_first_node_in_group("player").global_position.x,
+		"player_pos_y": get_tree().get_first_node_in_group("player").global_position.y
+	}
 	
-	# Mejorar stats al subir de nivel
-	ben_vida_maxima += 20                 # +20 vida máxima por nivel
-	ben_vida_actual = ben_vida_maxima     # Curar al subir de nivel
-	ben_ataque_base += 5                  # +5 ataque por nivel (CORREGIDO)
-	ben_defensa_base += 2                 # +2 defensa por nivel (CORREGIDO)
+	var json_string = JSON.stringify(save_data, "\t")
+	var file = FileAccess.open(SAVE_PATH, FileAccess.WRITE)
 	
-	# Aumentar la XP necesaria para el siguiente nivel (cada nivel requiere 50% más XP)
-	xp_para_siguiente_nivel = int(xp_para_siguiente_nivel * 1.5)
+	if file:
+		file.store_string(json_string)
+		file.close()
+		print("💾 Partida guardada correctamente en: ", SAVE_PATH)
+	else:
+		print("❌ Error: No se pudo abrir el archivo para escribir.")
+
+func load_game():
+	if not FileAccess.file_exists(SAVE_PATH):
+		print("⚠️ No se encontró partida guardada. Iniciando juego nuevo.")
+		return
 	
-	print("🎉 ¡NIVEL " + str(nivel_actual) + "!")
-	print("   Vida: " + str(ben_vida_actual) + "/" + str(ben_vida_maxima))
-	print("   Ataque: " + str(ben_ataque_base))
-	print("   Defensa: " + str(ben_defensa_base))
+	var file = FileAccess.open(SAVE_PATH, FileAccess.READ)
+	var json_string = file.get_as_text()
+	file.close()
+	
+	var json = JSON.new()
+	var parse_result = json.parse(json_string)
+	
+	if parse_result == OK:
+		var save_data = json.data
+		
+		vill_took_pills = save_data.get("vill_took_pills", false)
+		var scene_path = save_data.get("current_scene", "res://Scenes/Bedroom.tscn")
+		var pos_x = save_data.get("player_pos_x", 0.0)
+		var pos_y = save_data.get("player_pos_y", 0.0)
+		
+		print("📂 Partida cargada. ¿Tomó pastillas?: ", vill_took_pills)
+		
+		get_tree().change_scene_to_file(scene_path)
+		
+		# Guardamos la posición en las variables legacy para que el script del Player la lea en su _ready()
+		Global.cargando_partida = true
+		Global.posicion_guardada_x = pos_x
+		Global.posicion_guardada_y = pos_y
+	else:
+		print("❌ Error al analizar JSON: ", json.get_error_message())
+
+# ==========================================
+# 💾 VARIABLES LEGACY DE CARGA (Compatibilidad con tu script de Player)
+# ==========================================
+var cargando_partida: bool = false
+var posicion_guardada_x: float = 0.0
+var posicion_guardada_y: float = 0.0
