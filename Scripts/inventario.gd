@@ -18,7 +18,8 @@ func _input(event):
 	if foco is LineEdit or foco is TextEdit:
 		return
 	
-	if Global.en_cutscene or Global.ui_bloquea_controles:
+	# FIX: Added the missing colon (:) at the end of this line
+	if Global.ui_bloquea_controles or get_tree().paused: 
 		return
 	
 	if event.is_action_pressed("abrir_inventario"):

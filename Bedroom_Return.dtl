@@ -6,3 +6,4 @@ The bedside table... the medications!
 	do Global.save_game()
 Today was Monday. And on the calendar... Sunday was circled in bright red.
 Sunday will be Vill’s birthday!
+set {Global.pills_decision_made} = true

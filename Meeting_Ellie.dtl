@@ -1,0 +1,18 @@
+vill: *What is that girl doing?*
+vill: *grabs her by her shoulder*
+vill: What are you doing?
+[wait time="1.0"]
+Ellie: Ahh
+*She jolted, as if scared. She screamed, but then regained her composure when she turned around and saw that it was Vill.*
+Ellie: Oh... Hi Vill. Sorry for screaming at you, I was startled.
+vill: It's okay, I am sorry for scaring you.
+Ellie: Did class call?
+[wait time="1.0"]
+*She asked, her voice laced with fear of being late, for she too, like Vill, hated when she was scolded.*
+vill: No, it's okay, we have time.
+Ellie: Can we walk back, Vill?
+vill: Sure! But I want to know something.
+Ellie: Yes?
+[wait time="1.0"]
+vill: What were you doing? Here alone praying?
+[wait time="2.0"]

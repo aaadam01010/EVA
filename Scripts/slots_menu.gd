@@ -96,31 +96,25 @@ func _on_nombre_partida_confirmado(nombre: String):
 	if slot_pendiente == -1:
 		return
 	
-	print("⚙️ 1. Inicializando variables globales...")
-	Global.nombre_jugador = "Ben"
+	# 1. Resetear variables para una partida nueva
+	Global.nombre_jugador = "Vill" # Cambiado a Vill
 	Global.ben_vida_actual = Global.ben_vida_maxima
 	Global.historia_avanzada = "inicio"
 	Global.inventario = {"Refresco": 2, "Vendaje": 1}
 	Global.slot_actual = slot_pendiente
-	Global.ya_vio_cutscene = false
+	Global.cargando_partida = false # Es partida nueva, no carga
 	
-	print("⚙️ 2. Guardando partida...")
+	# 2. Guardar la partida
+	print("⚙️ Guardando partida en el slot ", slot_pendiente)
 	SaveSystem.guardar_partida(slot_pendiente, nombre)
 	
-	print("⚙️ 3. Preparando datos de la cutscene en Global...")
-	Global.preparar_cutscene_inicial()
+	# 3. ¡CAMBIAR DE ESCENA! (Esto es lo que faltaba)
+	# ⚠️ IMPORTANTE: Cambia "res://Scenes/Bedroom.tscn" por la ruta REAL de tu escena inicial
+	var escena_inicial = "res://Scenes/Ben_Room.tscn" 
 	
-	print("⚙️ 4. Intentando cambiar a la escena de la Cutscene...")
+	print("🚀 Cargando escena inicial: ", escena_inicial)
+	get_tree().change_scene_to_file(escena_inicial)
 	
-	# ⚠️ IMPORTANTE: Verifica en tu panel de "Sistema de Archivos" (abajo a la izquierda) 
-	# dónde guardaste realmente Cutscene.tscn. 
-	# Si está en la raíz, cambia esto a: "res://Cutscene.tscn"
-	var ruta_cutscene = "res://Scenes/Cutscene.tscn"
-	print("⚙️ 5. Ruta objetivo: ", ruta_cutscene)
-	
-	get_tree().change_scene_to_file(ruta_cutscene)
-	
-	print("⚙️ 6. Comando de cambio de escena enviado. Si no ves la cutscene, la ruta del paso 5 es incorrecta.")
 func _on_confirmar_sobrescribir():
 	print("🗑️ Confirmando sobrescritura del slot ", slot_pendiente)
 	SaveSystem.borrar_partida(slot_pendiente)

@@ -8,6 +8,7 @@
 [ext_resource type="Texture2D" uid="uid://ch8lc0iu4mm8t" path="res://Design/BED.png" id="5_o1qjk"]
 [ext_resource type="Texture2D" uid="uid://on0hmprwcmvq" path="res://Design/DOOR.png" id="6_o1qjk"]
 [ext_resource type="Script" uid="uid://cym344nckfgtn" path="res://Scripts/Door.gd" id="8_35f1b"]
+[ext_resource type="Script" uid="uid://uh3i16c22hvw" path="res://Scripts/bedroom_pill_trigger.gd" id="9_jfq7i"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_7lt54"]
 texture = ExtResource("1_n82sk")
@@ -1014,6 +1015,9 @@ sources/0 = SubResource("TileSetAtlasSource_kwmx3")
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_35f1b"]
 size = Vector2(35, 108)
 
+[sub_resource type="CircleShape2D" id="CircleShape2D_63oqm"]
+radius = 46.043457
+
 [node name="Node2D" type="Node2D" unique_id=1182146482]
 
 [node name="BACKGROUND" type="TileMapLayer" parent="." unique_id=515962017]
@@ -1057,6 +1061,14 @@ rotation = -0.17505439
 shape = SubResource("RectangleShape2D_35f1b")
 
 [node name="Player" parent="." unique_id=793360948 instance=ExtResource("2_y6x15")]
-position = Vector2(-292, -31)
+position = Vector2(-285, -15)
+
+[node name="Area2D2" type="Area2D" parent="." unique_id=1045149496]
+position = Vector2(-489, -9)
+script = ExtResource("9_jfq7i")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D2" unique_id=1427321210]
+position = Vector2(1, -3)
+shape = SubResource("CircleShape2D_63oqm")
 
 [connection signal="body_entered" from="Area2D" to="Area2D" method="_on_body_entered"]

@@ -1,0 +1,11 @@
+Ellie: One of the bunnies died a week back. I was late to feed them and he starved; I felt so guilty.
+[wait time="2.0"]
+do Global.stop_walking_sequence()
+*She stopped walking and grabbed his arm tightly.*
+Ellie: Do you know what it is like...
+[wait time="2.0"]
+Ellie: to bury your own child?
+[wait time="1.0"]
+Ellie:  Knowing that you might be the reason they died in the first place?
+Ellie: It broke my heart honestly.
+do Global.change_scene_to_file("")

@@ -22,3 +22,4 @@ Mom: Vill we told you this many times… The city was far too dangerous for us t
 vill: My name is not boy, it’s Vill!
 Mom: I placed your medication on your bedside table when you were asleep last night. The doctor said that it should help with your problem okay? Are you feeling well son?
 ...
+set {Global.bedroom_unlocked} = true

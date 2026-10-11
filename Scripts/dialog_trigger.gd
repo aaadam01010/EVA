@@ -1,16 +1,33 @@
 extends Area2D
 
-@export var timeline_name: String = "" # Aquí escribes el nombre del Timeline
-var ya_activado: bool = false # Para que no se repita si vuelve a entrar
+@export var timeline_name: String = "" 
+var jugador_ref: Node = null
 
 func _ready():
 	body_entered.connect(_on_body_entered)
 
 func _on_body_entered(body):
-	# Verifica que sea Vill y que no se haya activado ya
-	if (body.name == "Player" or body.name == "Vill") and not ya_activado:
-		ya_activado = true
+	# 1. COMPROBACIÓN: Si el desayuno ya se hizo, no hagas NADA y sal de la función.
+	if Global.desayuno_hecho == true:
+		return
+
+	# Comprobamos si es el jugador
+	if (body.name == "Player" or body.name == "Vill" or body.is_in_group("player")):
+		jugador_ref = body 
 		
 		if timeline_name != "":
-			# Inicia el diálogo
+			# Bloquear el movimiento
+			if "puede_moverse" in jugador_ref:
+				jugador_ref.puede_moverse = false
+			
+			# Iniciar el diálogo
 			Dialogic.start(timeline_name)
+			
+			# Cuando termine, desbloquear y marcar que ya se hizo
+			Dialogic.timeline_ended.connect(func():
+				if jugador_ref and "puede_moverse" in jugador_ref:
+					jugador_ref.puede_moverse = true
+				
+				# ¡IMPORTANTE! Marcar que el desayuno ya ocurrió para que no se repita
+				Global.desayuno_hecho = true 
+			);

@@ -4,6 +4,9 @@ extends Node
 # 🎭 VARIABLES PRINCIPALES DE LA HISTORIA (VILL)
 # ==========================================
 var vill_took_pills: bool = false # Decisión crítica del Día 1
+var bedroom_unlocked: bool = false
+var desayuno_hecho: bool = false
+var pills_decision_made: bool = false
 
 # ==========================================
 # 🧑 VARIABLES DE ESTADO DEL JUGADOR (VILL)
@@ -162,3 +165,9 @@ func load_game():
 var cargando_partida: bool = false
 var posicion_guardada_x: float = 0.0
 var posicion_guardada_y: float = 0.0
+
+func salir_de_casa():
+	# ⚠️ Asegúrate de que la ruta sea la correcta de tu escena exterior
+	get_tree().change_scene_to_file("res://Scenes/Arraystown.tscn") 
+func ir_a_caminata():
+	get_tree().change_scene_to_file("res://Scenes/Cutscene_Walking.tscn")

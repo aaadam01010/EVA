@@ -72,7 +72,6 @@ func _siguiente_slide():
 func _terminar_cutscene():
 	print("🚨 3. CUTSCENE TERMINADA. CARGANDO EL MAPA... 🚨")
 	Global.en_cutscene = false
-	Global.ya_vio_cutscene = true
 	get_tree().paused = false
 	
 	if has_node("/root/InventarioGlobal"):
