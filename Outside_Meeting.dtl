@@ -1,4 +1,6 @@
 vill: I'll wait here for my friend to come
-[wait time="6.0"]
-*takes her hand*
-do Global
+[wait time="6.0" hide_text="false"]
+do Global.friend_approach()
+[wait time="1.5" hide_text="false"]
+do Global.friend_grab_hand()
+do Global.unlock_player()

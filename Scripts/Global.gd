@@ -169,5 +169,39 @@ var posicion_guardada_y: float = 0.0
 func salir_de_casa():
 	# ⚠️ Asegúrate de que la ruta sea la correcta de tu escena exterior
 	get_tree().change_scene_to_file("res://Scenes/Arraystown.tscn") 
-func ir_a_caminata():
-	get_tree().change_scene_to_file("res://Scenes/Cutscene_Walking.tscn")
+func start_friend_following():
+	# Busca a la amiga en la escena actual. 
+	# ⚠️ IMPORTANTE: Asegúrate de que tu nodo de la amiga se llame EXACTAMENTE "Friend" en el árbol de la escena.
+	var friend_node = get_node_or_null("/root/Outside/Friend")
+	
+	if friend_node:
+		friend_node.is_following = true
+		print("✅ ¡La amiga ha empezado a seguir a Vill!")
+	else:
+		print("❌ Error: No encuentro el nodo 'Friend'. Revisa el nombre en el árbol de la escena.")
+func friend_approach():
+	var friend = get_node_or_null("/root/Outside/Friend") # Ajusta la ruta si tu nodo raíz no se llama Outside
+	if friend:
+		friend.mode = "approach"
+		print("🚶♀️ La amiga empieza a caminar hacia Vill...")
+
+func friend_grab_hand():
+	var friend = get_node_or_null("/root/Outside/Friend")
+	if friend:
+		friend.mode = "follow"
+		print("🤝 ¡Se han dado la mano!")
+
+func unlock_player():
+	# Busca al jugador en la escena actual y lo desbloquea
+	var player = get_node_or_null("/root/Outside/Player") # Cambia "Player" por el nombre real de tu nodo de Vill
+	if player and "puede_moverse" in player:
+		player.puede_moverse = true
+		print("🔓 Jugador desbloqueado desde Global!")
+		
+func enter_school():
+	# Simple fade-to-black transition
+	get_tree().change_scene_to_file("res://Scenes/School_Transition.tscn")
+	
+func go_to_school_transition():
+	print("🎬 Cambiando a la escena de transición de la escuela...")
+	get_tree().change_scene_to_file("res://Scenes/School_Transition.tscn")

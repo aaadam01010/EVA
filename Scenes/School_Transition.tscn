@@ -1,0 +1,23 @@
+[gd_scene format=3 uid="uid://cxbsq0cl6ng5u"]
+
+[ext_resource type="Script" uid="uid://bqg1wgn0pbvci" path="res://Scenes/school_transition.gd" id="1_0b7e5"]
+[ext_resource type="FontFile" uid="uid://kma8saiwfwm3" path="res://Combat/Fuente/undertale-font-rus-eng.otf/undertale-font-rus-eng.otf" id="2_6er5h"]
+
+[node name="SchoolTransition" type="Node2D" unique_id=488140494]
+script = ExtResource("1_0b7e5")
+
+[node name="ColorRect" type="ColorRect" parent="." unique_id=1459234999]
+offset_right = 1167.0
+offset_bottom = 678.0
+color = Color(0.003921569, 0.003921569, 0.003921569, 0)
+
+[node name="Label" type="Label" parent="ColorRect" unique_id=398037008]
+modulate = Color(1, 1, 1, 0)
+layout_mode = 0
+offset_left = 59.0
+offset_top = 218.0
+offset_right = 1087.0
+offset_bottom = 440.0
+theme_override_fonts/font = ExtResource("2_6er5h")
+theme_override_font_sizes/font_size = 40
+text = "After a gruesome period of class..."

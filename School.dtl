@@ -1,2 +1,3 @@
 vill: I have to go now... If only we were in the same class.
 vill: But we will see each other after school, right?
+do Global.go_to_school_transition()

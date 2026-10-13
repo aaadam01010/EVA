@@ -46,6 +46,8 @@ directories/dtl_directory={
 "Meeting_Ellie": "res://Meeting_Ellie.dtl",
 "Outside_Meeting": "res://Outside_Meeting.dtl",
 "School": "res://School.dtl",
+"School_Cutscene": "res://School_Cutscene.dtl",
+"School_Goodbye": "res://School_Goodbye.dtl",
 "Transition_School": "res://Transition_School.dtl",
 "Walking_to_School": "res://Walking_to_School.dtl",
 "timeline": "res://BattleTest/Diseño/timeline.dtl",
