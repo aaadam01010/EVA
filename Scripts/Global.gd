@@ -205,3 +205,78 @@ func enter_school():
 func go_to_school_transition():
 	print("🎬 Cambiando a la escena de transición de la escuela...")
 	get_tree().change_scene_to_file("res://Scenes/School_Transition.tscn")
+
+func ellie_start_following():
+	var ellie = get_node_or_null("/root/SchoolYard/Ellie") # Ajusta la ruta si tu escena raíz se llama diferente
+	if ellie:
+		ellie.mode = "follow"
+		print("♀️ Ellie empieza a seguir a Vill por detrás.")
+
+func ellie_start_walking():
+	var ellie = get_node_or_null("/root/SchoolYard/Ellie")
+	if ellie:
+		ellie.mode = "follow"
+		print("🚶 Ellie starts walking with Vill.")
+
+func ellie_stop_walking():
+	var ellie = get_node_or_null("/root/SchoolYard/Ellie")
+	if ellie:
+		ellie.mode = "idle"
+		print("✋ Ellie stops walking and grabs his arm.")
+
+func ellie_start_running():
+	var ellie = get_node_or_null("/root/SchoolYard/Ellie")
+	if ellie:
+		ellie.mode = "run"
+		print("🏃 Ellie starts running with Vill!")
+
+# 1. Función para la caminata automática (Cinemática)
+func start_cutscene_walk():
+	var vill = get_node_or_null("/root/SchoolYard/Player") # Cambia "Player" por "Vill" si tu nodo se llama así
+	var ellie = get_node_or_null("/root/SchoolYard/Ellie")
+	var target = get_node_or_null("/root/SchoolYard/WalkTarget")
+	
+	if vill and ellie and target:
+		var tween = get_tree().create_tween()
+		# Caminata de 4 segundos
+		tween.tween_property(vill, "global_position", target.global_position, 4.0)
+		tween.parallel().tween_property(ellie, "global_position", target.global_position + Vector2(0, 15), 4.0)
+
+func unlock_player_and_show_objective():
+	var vill = get_node_or_null("/root/SchoolYard/Player")
+	var ellie = get_node_or_null("/root/SchoolYard/Ellie")
+	
+	# 1. Desbloquear a Vill
+	if vill and "puede_moverse" in vill:
+		vill.puede_moverse = true
+		print(" ¡Jugador desbloqueado!")
+		
+	# 2. ¡CLAVE! Decirle a Ellie que empiece a correr detrás de él
+	if ellie:
+		ellie.mode = "run" 
+		print("🏃 ¡Ellie empieza a correr detrás de Vill!")
+
+	# 3. Activar el Label (Buscamos por el nombre exacto)
+	# ⚠️ IMPORTANTE: Cambia "ObjectiveLabel" por el nombre EXACTO que tenga tu Label en el árbol de la escena.
+	var objective = get_node_or_null("/root/SchoolYard/CanvasLayer/ObjectiveLabel")
+	
+	if objective:
+		objective.visible = true
+		print("✅ ¡Texto de objetivo activado!")
+	else:
+		print("❌ ERROR: No encuentro el Label. Revisa que se llame 'ObjectiveLabel' y esté dentro de CanvasLayer.")
+
+func go_to_nurse_office():
+	print(" Transición a la enfermería...")
+	get_tree().change_scene_to_file("res://Scenes/Nurse_Office.tscn")
+	
+
+func nurse_enters_room():
+	var current_scene = get_tree().current_scene
+	if current_scene and current_scene.has_method("nurse_enters_room"):
+		current_scene.nurse_enters_room()
+
+func go_to_time_skip():
+	print(" Cambiando a la transición de la tarde...")
+	# Make sure this path matches your actual transition scene file!
+	get_tree().change_scene_to_file("res://Scenes/Time_Skip_Transition.tscn") 

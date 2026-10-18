@@ -2,7 +2,7 @@ vill: *What is that girl doing?*
 vill: *grabs her by her shoulder*
 vill: What are you doing?
 [wait time="1.0"]
-Ellie: Ahh
+Ellie: Ahh!
 *She jolted, as if scared. She screamed, but then regained her composure when she turned around and saw that it was Vill.*
 Ellie: Oh... Hi Vill. Sorry for screaming at you, I was startled.
 vill: It's okay, I am sorry for scaring you.
@@ -15,4 +15,21 @@ vill: Sure! But I want to know something.
 Ellie: Yes?
 [wait time="1.0"]
 vill: What were you doing? Here alone praying?
-[wait time="2.0"]
+[wait time="0.8"]
+do Global.start_cutscene_walk()
+Ellie: One of the bunnies died a week back. I was late to feed them and he starved; I felt so guilty.
+do Global.ellie_stop_walking()
+*She stopped walking and grabbed his arm tightly, as if he was the only one who understood her.*
+Ellie: Do you know what it is like…
+to bury your own child?
+Ellie: Knowing that you might be the reason they died in the first place?
+Ellie: It broke my heart honestly.
+"Older Girls": The crazy bitch is with her boyfriend, we can’t do anything to her now.
+vill: ...
+do Global.ellie_start_running()
+*He swiftly grabs her hand. She jolts as his grip burns her wrists. She groans in pain.*
+Ellie: Ouch… I’m soo sorry Vill.
+*He realized his hand was covered in blood.*
+vill: Give me your other hand.
+*She obeyed. They ran into the nurse's office.*
+do Global.unlock_player_and_show_objective()

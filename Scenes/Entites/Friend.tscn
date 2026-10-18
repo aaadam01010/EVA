@@ -3,15 +3,16 @@
 [sub_resource type="CanvasTexture" id="CanvasTexture_qdw63"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_c4037"]
-radius = 19.0
+radius = 12.165525
 
 [node name="CharacterBody2D" type="CharacterBody2D" unique_id=1252695117]
+position = Vector2(1, 1)
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=2044810802]
-position = Vector2(23.25, 38.25)
-scale = Vector2(47.5, 77.5)
+position = Vector2(-0.5000008, -26.5)
+scale = Vector2(30.999996, 53)
 texture = SubResource("CanvasTexture_qdw63")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=937772470]
-position = Vector2(22, 65)
+position = Vector2(0, -6)
 shape = SubResource("CircleShape2D_c4037")

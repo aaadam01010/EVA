@@ -1,0 +1,30 @@
+[gd_scene format=3 uid="uid://t87dbisg72bi"]
+
+[ext_resource type="Script" uid="uid://dy2cb0lndm2su" path="res://school.gd" id="1_ibgf8"]
+[ext_resource type="FontFile" uid="uid://kma8saiwfwm3" path="res://Combat/Fuente/undertale-font-rus-eng.otf/undertale-font-rus-eng.otf" id="2_okdy5"]
+
+[node name="Node2D" type="Node2D" unique_id=973107077]
+script = ExtResource("1_ibgf8")
+
+[node name="ColorRect" type="ColorRect" parent="." unique_id=647707277]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -25.0
+offset_top = -20.0
+offset_right = 9975.0
+offset_bottom = 99980.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0, 0, 0, 1)
+
+[node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=852354870]
+
+[node name="Label" type="Label" parent="CanvasLayer" unique_id=1221301527]
+anchors_preset = -1
+offset_left = 123.0
+offset_top = 251.0
+offset_right = 1047.0
+offset_bottom = 423.578
+theme_override_fonts/font = ExtResource("2_okdy5")
+theme_override_font_sizes/font_size = 18

@@ -1,0 +1,9 @@
+Vill wrapped the bandages around her wrists...
+do Global.nurse_enters_room()
+[wait time="3.0"]
+Nurse: What are you kids doing here?
+Ellie: We umm…
+Nurse: It’s okay… Let us focus on what is important now.
+Nurse: You can go back to class Vill, the bell rang a moment back. Go… I will look after her.
+Ellie: Thank You Vill, for helping me…
+do Global.go_to_time_skip()
