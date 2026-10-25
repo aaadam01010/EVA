@@ -14,4 +14,4 @@ func _ready():
 	tween.tween_callback(change_scene)
 
 func change_scene():
-	get_tree().change_scene_to_file("res://Scenes/After_School.tscn") # We will build this next!
+	get_tree().change_scene_to_file("res://Scenes/thanks_screen.tscn") # We will build this next!

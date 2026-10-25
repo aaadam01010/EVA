@@ -21,10 +21,9 @@ color = Color(0, 0, 0, 1)
 [node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=852354870]
 
 [node name="Label" type="Label" parent="CanvasLayer" unique_id=1221301527]
-anchors_preset = -1
-offset_left = 123.0
-offset_top = 251.0
-offset_right = 1047.0
-offset_bottom = 423.578
+offset_left = 61.0
+offset_top = 164.0
+offset_right = 985.0
+offset_bottom = 336.578
 theme_override_fonts/font = ExtResource("2_okdy5")
-theme_override_font_sizes/font_size = 18
+theme_override_font_sizes/font_size = 20

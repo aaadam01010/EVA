@@ -1,0 +1,86 @@
+[gd_scene format=3 uid="uid://bv5thf4822rd4"]
+
+[ext_resource type="FontFile" uid="uid://kma8saiwfwm3" path="res://Combat/Fuente/undertale-font-rus-eng.otf/undertale-font-rus-eng.otf" id="1_uh2qe"]
+[ext_resource type="Script" uid="uid://bdtah4j7mdtw7" path="res://end_demo.gd" id="2_51dci"]
+
+[node name="ThanksScreen" type="Control" unique_id=437182565]
+layout_mode = 3
+anchors_preset = 0
+script = ExtResource("2_51dci")
+
+[node name="ColorRect" type="ColorRect" parent="." unique_id=1321432498]
+layout_mode = 0
+offset_right = 1389.0
+offset_bottom = 725.0
+color = Color(0.019925633, 0.019925632, 0.019925632, 1)
+
+[node name="VBoxContainer" type="VBoxContainer" parent="ColorRect" unique_id=2090258235]
+layout_mode = 0
+offset_right = 40.0
+offset_bottom = 40.0
+theme_override_constants/separation = 20
+alignment = 1
+
+[node name="HSeparator" type="HSeparator" parent="ColorRect/VBoxContainer" unique_id=1259909899]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="ColorRect/VBoxContainer" unique_id=511995431]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.18558866, 0.52135074, 0.22590467, 1)
+theme_override_fonts/font = ExtResource("1_uh2qe")
+theme_override_font_sizes/font_size = 48
+text = "Thank you for playing!"
+horizontal_alignment = 1
+
+[node name="HSeparator2" type="HSeparator" parent="ColorRect/VBoxContainer" unique_id=984183716]
+layout_mode = 2
+
+[node name="HSeparator3" type="HSeparator" parent="ColorRect/VBoxContainer" unique_id=2058639940]
+layout_mode = 2
+
+[node name="HSeparator4" type="HSeparator" parent="ColorRect/VBoxContainer" unique_id=843580635]
+layout_mode = 2
+
+[node name="Label2" type="Label" parent="ColorRect/VBoxContainer" unique_id=679233748]
+layout_mode = 2
+theme_override_fonts/font = ExtResource("1_uh2qe")
+theme_override_font_sizes/font_size = 24
+text = "This is the end of the Alpha Demo (Day 1). We are actively developing   
+the next chapters of Vill's story."
+horizontal_alignment = 1
+
+[node name="HSeparator5" type="HSeparator" parent="ColorRect/VBoxContainer" unique_id=926593409]
+layout_mode = 2
+
+[node name="HSeparator6" type="HSeparator" parent="ColorRect/VBoxContainer" unique_id=426967519]
+layout_mode = 2
+
+[node name="Label3" type="Label" parent="ColorRect/VBoxContainer" unique_id=722856925]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.62413025, 0.6231285, 3.85046e-07, 1)
+theme_override_fonts/font = ExtResource("1_uh2qe")
+theme_override_font_sizes/font_size = 20
+text = "If you enjoyed this experience, please consider leaving a review on itch.io. 
+Your feedback helps us immensely!"
+horizontal_alignment = 1
+
+[node name="HSeparator7" type="HSeparator" parent="ColorRect/VBoxContainer" unique_id=690284356]
+layout_mode = 2
+
+[node name="HSeparator8" type="HSeparator" parent="ColorRect/VBoxContainer" unique_id=942678331]
+layout_mode = 2
+
+[node name="HSeparator9" type="HSeparator" parent="ColorRect/VBoxContainer" unique_id=851868081]
+layout_mode = 2
+
+[node name="HSeparator10" type="HSeparator" parent="ColorRect/VBoxContainer" unique_id=1937255236]
+layout_mode = 2
+
+[node name="HSeparator11" type="HSeparator" parent="ColorRect/VBoxContainer" unique_id=462428672]
+layout_mode = 2
+
+[node name="Button" type="Button" parent="ColorRect/VBoxContainer" unique_id=1506848595]
+layout_mode = 2
+theme_override_fonts/font = ExtResource("1_uh2qe")
+theme_override_font_sizes/font_size = 24
+text = "Return to Main Menu"
