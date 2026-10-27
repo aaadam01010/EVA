@@ -1,6 +1,6 @@
 [gd_scene format=4 uid="uid://blj57bct8c0nm"]
 
-[ext_resource type="Texture2D" uid="uid://cxqjcw0hhnrb0" path="res://Diamante en polvo/terrain_atlas.png" id="1_yqaru"]
+[ext_resource type="Texture2D" uid="uid://cxqjcw0hhnrb0" path="res://DesignK/terrain_atlas.png" id="1_yqaru"]
 [ext_resource type="PackedScene" uid="uid://cvhh1pyphmxxc" path="res://Scenes/Entites/player.tscn" id="2_t86m4"]
 [ext_resource type="Script" uid="uid://5uknv7hkee16" path="res://Scenes/transition.gd" id="3_l25kx"]
 [ext_resource type="PackedScene" uid="uid://dmok7ic7ta21k" path="res://Scenes/Entites/Friend.tscn" id="4_20y5f"]

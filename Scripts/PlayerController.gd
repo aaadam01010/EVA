@@ -1,8 +1,7 @@
 extends CharacterBody2D
 
-const ACC = 500
 const MAX_SPEED = 100
-const FRICTION = 500
+const RUN_SPEED = 210
 
 @onready var animationPlayer = $AnimationPlayer
 @onready var animationTree = $AnimationTree
@@ -12,25 +11,25 @@ const FRICTION = 500
 var puede_moverse: bool = true
 
 func _ready():
-	# ✅ 1. AÑADIR AL GRUPO "player" (CRUCIAL PARA QUE EL GUARDADO LO ENCUENTRE)
+	# Añadir al grupo "player" (necesario para el guardado)
 	add_to_group("player")
 	
-	# ✅ 2. POSICIONAR AL CARGAR PARTIDA
+	# Posicionar al cargar partida
 	if Global.cargando_partida:
 		global_position = Vector2(Global.posicion_guardada_x, Global.posicion_guardada_y)
 		Global.cargando_partida = false
 		print("📍 Jugador posicionado en carga: ", global_position)
 
-func _physics_process(delta):
-	# FIX: Indentation corrected here so Godot doesn't crash
+func _physics_process(_delta):
 	if get_tree().paused:
-		return 
+		return
 	
-	# Si no puede moverse, frena al personaje, pone animación de Idle y sale del proceso
+	# Si no puede moverse: Idle y parada en seco
 	if not puede_moverse:
 		animationState.travel("Idle")
-		velocity = velocity.move_toward(Vector2.ZERO, FRICTION * delta)
-		return # Detiene la ejecución aquí para ignorar los inputs de abajo
+		velocity = Vector2.ZERO
+		move_and_slide()
+		return
 	
 	var input_vector = Vector2.ZERO
 	input_vector.x = Input.get_action_strength("ui_right") - Input.get_action_strength("ui_left")
@@ -41,10 +40,15 @@ func _physics_process(delta):
 		animationTree.set("parameters/Idle/blend_position", input_vector)
 		animationTree.set("parameters/Run/blend_position", input_vector)
 		animationState.travel("Run")
-		velocity = velocity.move_toward(input_vector * MAX_SPEED, ACC * delta)
+		
+		var target_speed = MAX_SPEED
+		if Input.is_physical_key_pressed(KEY_C):
+			target_speed = RUN_SPEED
+		
+		velocity = input_vector * target_speed
 	else:
 		animationState.travel("Idle")
-		velocity = velocity.move_toward(Vector2.ZERO, FRICTION * delta)
+		velocity = Vector2.ZERO
 	
 	move_and_slide()
 
