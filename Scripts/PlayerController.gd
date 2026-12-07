@@ -3,12 +3,13 @@ extends CharacterBody2D
 const MAX_SPEED = 100
 const RUN_SPEED = 210
 
-@onready var animationPlayer = $AnimationPlayer
-@onready var animationTree = $AnimationTree
-@onready var animationState = animationTree.get("parameters/playback")
+@onready var sprite: AnimatedSprite2D = $AnimatedSprite2D
 
 # Variable para activar/desactivar el movimiento desde el NPC
 var puede_moverse: bool = true
+
+# Última animación de caminar usada (para saber hacia dónde mira en idle)
+var last_walk_anim: String = "WalkLeft"
 
 func _ready():
 	# Añadir al grupo "player" (necesario para el guardado)
@@ -26,7 +27,7 @@ func _physics_process(_delta):
 	
 	# Si no puede moverse: Idle y parada en seco
 	if not puede_moverse:
-		animationState.travel("Idle")
+		_play_idle()
 		velocity = Vector2.ZERO
 		move_and_slide()
 		return
@@ -37,20 +38,42 @@ func _physics_process(_delta):
 	input_vector = input_vector.normalized()
 	
 	if input_vector != Vector2.ZERO:
-		animationTree.set("parameters/Idle/blend_position", input_vector)
-		animationTree.set("parameters/Run/blend_position", input_vector)
-		animationState.travel("Run")
-		
 		var target_speed = MAX_SPEED
-		if Input.is_physical_key_pressed(KEY_C):
+		var running = Input.is_physical_key_pressed(KEY_C)
+		if running:
 			target_speed = RUN_SPEED
 		
+		# Horizontal tiene prioridad en diagonales
+		if input_vector.x != 0:
+			last_walk_anim = "WalkLeft"
+			sprite.flip_h = input_vector.x > 0
+		elif input_vector.y < 0:
+			last_walk_anim = "WalkUP"
+			sprite.flip_h = false
+		else:
+			last_walk_anim = "WalkDown"
+			sprite.flip_h = false
+		
+		sprite.speed_scale = 1.6 if running else 1.0
+		sprite.play(last_walk_anim)
 		velocity = input_vector * target_speed
 	else:
-		animationState.travel("Idle")
+		_play_idle()
 		velocity = Vector2.ZERO
 	
 	move_and_slide()
+
+func _play_idle():
+	sprite.speed_scale = 1.0
+	# WalkLeft -> IdleLeft, WalkUp -> IdleUp, etc.
+	var idle_name = last_walk_anim.replace("Walk", "Idle")
+	if sprite.sprite_frames.has_animation(idle_name):
+		sprite.play(idle_name)
+	else:
+		# No hay idle para esa dirección: congela el primer fotograma del walk
+		sprite.stop()
+		sprite.animation = last_walk_anim
+		sprite.frame = 0
 
 func _on_area_2d_2_area_shape_entered(_area_rid: RID, _area: Area2D, _area_shape_index: int, _local_shape_index: int) -> void:
 	pass

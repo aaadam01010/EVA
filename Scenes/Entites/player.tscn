@@ -3,6 +3,108 @@
 [ext_resource type="Script" uid="uid://5h1stlcr01d4" path="res://Scripts/PlayerController.gd" id="1_4ntmi"]
 [ext_resource type="Texture2D" uid="uid://c4kr6tr5tcev3" path="res://Player/Player.png" id="2_btcbx"]
 
+[sub_resource type="AtlasTexture" id="AtlasTexture_nwvk4"]
+atlas = ExtResource("2_btcbx")
+region = Rect2(1218, 0, 87, 100)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_82p5m"]
+atlas = ExtResource("2_btcbx")
+region = Rect2(1305, 0, 87, 100)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_kov73"]
+atlas = ExtResource("2_btcbx")
+region = Rect2(1392, 0, 87, 100)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_g5uvi"]
+atlas = ExtResource("2_btcbx")
+region = Rect2(1479, 0, 87, 100)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_wooka"]
+atlas = ExtResource("2_btcbx")
+region = Rect2(870, 0, 87, 100)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_x6bub"]
+atlas = ExtResource("2_btcbx")
+region = Rect2(957, 0, 87, 100)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_1jcqv"]
+atlas = ExtResource("2_btcbx")
+region = Rect2(1044, 0, 87, 100)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_3vh2w"]
+atlas = ExtResource("2_btcbx")
+region = Rect2(1131, 0, 87, 100)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_nikoy"]
+atlas = ExtResource("2_btcbx")
+region = Rect2(522, 0, 87, 100)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_h4i3e"]
+atlas = ExtResource("2_btcbx")
+region = Rect2(609, 0, 87, 100)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_uwsf1"]
+atlas = ExtResource("2_btcbx")
+region = Rect2(696, 0, 87, 100)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_h6jsn"]
+atlas = ExtResource("2_btcbx")
+region = Rect2(783, 0, 87, 100)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_3drsg"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_nwvk4")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_82p5m")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_kov73")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_g5uvi")
+}],
+"loop": true,
+"name": &"WalkDown",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_wooka")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_x6bub")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_1jcqv")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_3vh2w")
+}],
+"loop": true,
+"name": &"WalkLeft",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_nikoy")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_h4i3e")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_uwsf1")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_h6jsn")
+}],
+"loop": true,
+"name": &"WalkUP",
+"speed": 5.0
+}]
+
 [sub_resource type="CapsuleShape2D" id="CapsuleShape2D_otv2m"]
 radius = 7.0
 height = 14.0
@@ -11,154 +113,45 @@ height = 14.0
 resource_name = "IdleDown"
 length = 0.001
 step = 1.0
-tracks/0/type = "value"
-tracks/0/imported = false
-tracks/0/enabled = true
-tracks/0/path = NodePath("Sprite2D:frame")
-tracks/0/interp = 1
-tracks/0/loop_wrap = true
-tracks/0/keys = {
-"times": PackedFloat32Array(0),
-"transitions": PackedFloat32Array(1),
-"update": 1,
-"values": [18]
-}
 
 [sub_resource type="Animation" id="Animation_od3ui"]
 resource_name = "IdleLeft"
-length = 0.1
 step = 0.1
-tracks/0/type = "value"
-tracks/0/imported = false
-tracks/0/enabled = true
-tracks/0/path = NodePath("Sprite2D:frame")
-tracks/0/interp = 1
-tracks/0/loop_wrap = true
-tracks/0/keys = {
-"times": PackedFloat32Array(0),
-"transitions": PackedFloat32Array(1),
-"update": 1,
-"values": [12]
-}
 
 [sub_resource type="Animation" id="Animation_vtle1"]
 resource_name = "IdleRight"
 length = 0.1
 loop_mode = 1
 step = 30.0
-tracks/0/type = "value"
-tracks/0/imported = false
-tracks/0/enabled = true
-tracks/0/path = NodePath("Sprite2D:frame")
-tracks/0/interp = 1
-tracks/0/loop_wrap = true
-tracks/0/keys = {
-"times": PackedFloat32Array(0),
-"transitions": PackedFloat32Array(1),
-"update": 1,
-"values": [0]
-}
 
 [sub_resource type="Animation" id="Animation_x3vf3"]
 resource_name = "IdleUp"
 length = 0.1
 loop_mode = 1
 step = 0.1
-tracks/0/type = "value"
-tracks/0/imported = false
-tracks/0/enabled = true
-tracks/0/path = NodePath("Sprite2D:frame")
-tracks/0/interp = 1
-tracks/0/loop_wrap = true
-tracks/0/keys = {
-"times": PackedFloat32Array(0),
-"transitions": PackedFloat32Array(1),
-"update": 1,
-"values": [6]
-}
 
 [sub_resource type="Animation" id="Animation_4ntmi"]
 length = 0.001
-tracks/0/type = "value"
-tracks/0/imported = false
-tracks/0/enabled = true
-tracks/0/path = NodePath("Sprite2D:frame")
-tracks/0/interp = 1
-tracks/0/loop_wrap = true
-tracks/0/keys = {
-"times": PackedFloat32Array(0),
-"transitions": PackedFloat32Array(1),
-"update": 1,
-"values": [1]
-}
 
 [sub_resource type="Animation" id="Animation_fhl08"]
 resource_name = "RunDown"
 loop_mode = 1
 step = 0.1
-tracks/0/type = "value"
-tracks/0/imported = false
-tracks/0/enabled = true
-tracks/0/path = NodePath("Sprite2D:frame")
-tracks/0/interp = 1
-tracks/0/loop_wrap = true
-tracks/0/keys = {
-"times": PackedFloat32Array(0, 0.25, 0.5, 0.75),
-"transitions": PackedFloat32Array(1, 1, 1, 1),
-"update": 1,
-"values": [19, 20, 21, 18]
-}
 
 [sub_resource type="Animation" id="Animation_k53q1"]
 resource_name = "RunLeft"
 loop_mode = 1
 step = 0.1
-tracks/0/type = "value"
-tracks/0/imported = false
-tracks/0/enabled = true
-tracks/0/path = NodePath("Sprite2D:frame")
-tracks/0/interp = 1
-tracks/0/loop_wrap = true
-tracks/0/keys = {
-"times": PackedFloat32Array(0, 0.25, 0.5, 0.75),
-"transitions": PackedFloat32Array(1, 1, 1, 1),
-"update": 1,
-"values": [13, 14, 15, 12]
-}
 
 [sub_resource type="Animation" id="Animation_btcbx"]
 resource_name = "RunRight"
 loop_mode = 1
 step = 15.61
-tracks/0/type = "value"
-tracks/0/imported = false
-tracks/0/enabled = true
-tracks/0/path = NodePath("Sprite2D:frame")
-tracks/0/interp = 1
-tracks/0/loop_wrap = true
-tracks/0/keys = {
-"times": PackedFloat32Array(0.0014776476, 0.25, 0.5, 0.75),
-"transitions": PackedFloat32Array(1, 1, 1, 1),
-"update": 1,
-"values": [1, 2, 3, 4]
-}
 
 [sub_resource type="Animation" id="Animation_gwnis"]
 resource_name = "RunUp"
 loop_mode = 1
 step = 0.3333
-tracks/0/type = "value"
-tracks/0/imported = false
-tracks/0/enabled = true
-tracks/0/path = NodePath("Sprite2D:frame")
-tracks/0/interp = 1
-tracks/0/loop_wrap = true
-tracks/0/keys = {
-"times": PackedFloat32Array(0, 0.25, 0.5, 0.75),
-"transitions": PackedFloat32Array(1, 1, 1, 1),
-"update": 1,
-"values": [6, 7, 8, 9]
-}
 
 [sub_resource type="AnimationLibrary" id="AnimationLibrary_gwnis"]
 _data = {
@@ -242,13 +235,11 @@ graph_offset = Vector2(-76, -39)
 [node name="Player" type="CharacterBody2D" unique_id=793360948]
 script = ExtResource("1_4ntmi")
 
-[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1908279068]
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=176090272]
 texture_filter = 1
-position = Vector2(2, -20)
-scale = Vector2(1.15, 1.15)
-texture = ExtResource("2_btcbx")
-hframes = 60
-frame = 1
+position = Vector2(1, -40)
+sprite_frames = SubResource("SpriteFrames_3drsg")
+animation = &"WalkDown"
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1414248431]
 position = Vector2(0, 3)
@@ -256,6 +247,7 @@ rotation = -1.5707964
 shape = SubResource("CapsuleShape2D_otv2m")
 
 [node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=1659268976]
+audio_max_polyphony = 33
 libraries/ = SubResource("AnimationLibrary_gwnis")
 
 [node name="AnimationTree" type="AnimationTree" parent="." unique_id=1688549408]
